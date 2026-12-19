@@ -64,18 +64,7 @@ export function TreeHome() {
       <div className="min-h-7 flex-1" />
 
       <div className="flex w-full flex-col gap-3">
-        {canOpen ? (
-          <Link href={ROUTES.open} className="btn-primary">
-            내 상자 열어보기
-          </Link>
-        ) : (
-          <>
-            <button type="button" disabled className="btn-primary">
-              12월 25일에 열려요
-            </button>
-            <SkipToChristmas />
-          </>
-        )}
+        {!canOpen && <SkipToChristmas />}
       </div>
     </main>
   );

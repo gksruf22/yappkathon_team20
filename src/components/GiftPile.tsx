@@ -1,8 +1,10 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { PixelSprite } from "@/components/PixelSprite";
 import { openGiftRemote } from "@/lib/cloud";
+import { ROUTES } from "@/lib/constants";
 import { BOX_PALETTES, box } from "@/lib/pixelart";
 import { useToMyselfStore } from "@/store/useToMyselfStore";
 import type { ReceivedGift, WrapColor } from "@/types";
@@ -20,6 +22,7 @@ export function GiftPile({ myColor, canOpen }: { myColor: WrapColor; canOpen: bo
   const markOpened = useToMyselfStore((s) => s.markGiftOpened);
   const [current, setCurrent] = useState<ReceivedGift | null>(null);
   const [hint, setHint] = useState("");
+  const router = useRouter();
 
   useEffect(() => {
     if (!current) return;
@@ -55,9 +58,17 @@ export function GiftPile({ myColor, canOpen }: { myColor: WrapColor; canOpen: bo
           <div key={r} className="flex items-end justify-center gap-1">
             {row.map((c) =>
               "mine" in c ? (
-                <div key="mine" aria-label="내 상자" role="img">
+                <button
+                  key="mine"
+                  type="button"
+                  aria-label="내 상자 열어보기"
+                  onClick={() =>
+                    canOpen ? router.push(ROUTES.open) : setHint("12월 25일에 열 수 있어요")
+                  }
+                  className={`min-h-11 min-w-11 ${canOpen ? "bob" : ""}`}
+                >
                   <PixelSprite sprite={BOXES[myColor]} px={3} />
-                </div>
+                </button>
               ) : (
                 <button
                   key={c.id}
