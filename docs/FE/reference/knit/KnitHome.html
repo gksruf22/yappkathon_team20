@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>니트 홈</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#3B2416}a:hover{color:#1F120A}
+.knit{background-color:#C8352F;background-image:url(../../assets/knit-red.png);background-size:56px 64px}
+@keyframes fall{from{transform:translateY(-40px)}to{transform:translateY(900px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes wob{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(-2deg)}}
+.flake{position:absolute;border-radius:999px;background:#FFF8EC;box-shadow:0 2px 0 rgba(0,0,0,.18);animation:fall linear infinite}
+.bob{animation:bob 3.4s ease-in-out infinite}
+.wob{animation:wob 2.6s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.flake,.bob,.wob{animation:none}}
+</style>
+</head>
+<body>
+<div class="knit" style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;font-family:'Gowun Dodum',sans-serif;color:#3B2416;display:flex;flex-direction:column;align-items:center;padding:44px 22px 30px">
+  <div aria-hidden="true">
+    <span class="flake" style="left:28px;top:40px;width:12px;height:12px;animation-duration:12s"></span>
+    <span class="flake" style="left:120px;top:180px;width:8px;height:8px;animation-duration:10s"></span>
+    <span class="flake" style="left:330px;top:120px;width:14px;height:14px;animation-duration:14s"></span>
+    <span class="flake" style="left:250px;top:300px;width:9px;height:9px;animation-duration:11s"></span>
+    <span class="flake" style="left:50px;top:420px;width:11px;height:11px;animation-duration:13s"></span>
+    <span class="flake" style="left:356px;top:470px;width:8px;height:8px;animation-duration:9s"></span>
+
+    <span style="position:absolute;left:300px;top:60px;width:30px;height:30px;border-radius:999px;background:#FFE59A;border:3px solid #FFF8EC;box-shadow:0 3px 0 rgba(0,0,0,.22)"></span>
+    <span style="position:absolute;left:26px;top:300px;width:26px;height:26px;border-radius:999px;background:#8E2A22;border:3px solid #FFF8EC;box-shadow:0 3px 0 rgba(0,0,0,.22)"></span>
+    <span style="position:absolute;left:46px;top:286px;width:18px;height:18px;border-radius:999px;background:#8E2A22;border:3px solid #FFF8EC;box-shadow:0 3px 0 rgba(0,0,0,.22)"></span>
+    <div style="position:absolute;left:318px;top:350px;width:40px;height:34px;border-radius:12px;background:#1E5A3C;border:3px solid #FFF8EC;box-sizing:border-box;box-shadow:0 3px 0 rgba(0,0,0,.22);background-image:linear-gradient(90deg,transparent 40%,#E2C27A 40%,#E2C27A 60%,transparent 60%);transform:rotate(12deg)"></div>
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFF8EC" stroke-width="2.4" stroke-linecap="round" style="position:absolute;left:40px;top:200px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg>
+  </div>
+
+  <span style="position:relative;font-family:'Jua',sans-serif;font-size:14px;color:#8E2A22;background:#F3E9D2;border-radius:999px;padding:7px 16px;box-shadow:0 3px 0 rgba(0,0,0,.2)">올해의 마지막 선물</span>
+
+  <h1 style="position:relative;margin:16px 0 0;font-family:'Jua',sans-serif;font-weight:400;font-size:54px;line-height:1;color:#FFF8EC;transform:rotate(-4deg);text-shadow:4px 0 0 #1E5A3C,-4px 0 0 #1E5A3C,0 4px 0 #1E5A3C,0 -4px 0 #1E5A3C,3px 3px 0 #1E5A3C,-3px 3px 0 #1E5A3C,3px -3px 0 #1E5A3C,-3px -3px 0 #1E5A3C,0 9px 0 #123D28">TO. MYSELF</h1>
+
+  <div class="bob" style="position:relative;width:220px;height:210px;margin-top:30px" aria-hidden="true">
+    <div style="position:absolute;left:8px;top:72px;width:204px;height:138px;border-radius:34px;background:#1E5A3C;border:5px solid #FFF8EC;box-sizing:border-box;box-shadow:0 6px 0 rgba(0,0,0,.25)"></div>
+    <div style="position:absolute;left:0;top:50px;width:220px;height:46px;border-radius:24px;background:#2E7350;border:5px solid #FFF8EC;box-sizing:border-box"></div>
+    <div style="position:absolute;left:93px;top:50px;width:34px;height:160px;border-radius:12px;background:#E2C27A"></div>
+    <div style="position:absolute;left:52px;top:8px;width:58px;height:50px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:#E2C27A;border:4px solid #FFF8EC;transform:rotate(-24deg)"></div>
+    <div style="position:absolute;left:110px;top:8px;width:58px;height:50px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:#E2C27A;border:4px solid #FFF8EC;transform:rotate(24deg)"></div>
+    <div style="position:absolute;left:94px;top:32px;width:32px;height:28px;border-radius:999px;background:#C9A04A;border:4px solid #FFF8EC;box-sizing:border-box"></div>
+    <span style="position:absolute;left:36px;top:148px;width:20px;height:12px;border-radius:999px;background:#F7A8B8;opacity:.9"></span>
+    <span style="position:absolute;left:164px;top:148px;width:20px;height:12px;border-radius:999px;background:#F7A8B8;opacity:.9"></span>
+    <span style="position:absolute;left:30px;top:104px;width:10px;height:10px;border-radius:999px;background:#FFF8EC;opacity:.5"></span>
+  </div>
+
+  <span class="wob" style="position:absolute;left:258px;top:248px;width:74px;height:74px;border-radius:999px;background:#FFE59A;border:5px dotted #C9A04A;box-sizing:border-box;box-shadow:0 0 0 4px #FFF8EC,0 6px 0 4px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;font-family:'Jua',sans-serif;font-size:22px;color:#8E2A22">D-6</span>
+
+  <div style="flex-grow:1"></div>
+
+  <div style="position:relative;align-self:center;width:300px;margin-bottom:28px;transform:rotate(-2deg)">
+    <span aria-hidden="true" style="position:absolute;left:149px;top:-30px;width:2px;height:40px;background:#E2C27A"></span>
+    <div style="position:relative;box-sizing:border-box;background:#FFF8EC;border-radius:18px 18px 26px 26px;padding:30px 20px 18px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 5px 0 rgba(0,0,0,.2)">
+      <span aria-hidden="true" style="position:absolute;left:144px;top:10px;width:12px;height:12px;border-radius:999px;background:#B02A25;box-shadow:inset 0 2px 0 rgba(0,0,0,.3)"></span>
+      <span style="font-family:'Jua',sans-serif;font-size:13px;color:#8E2A22">TO. 나 · FROM. 나</span>
+      <p style="margin:0;font-family:'Jua',sans-serif;font-size:22px;line-height:1.35;text-align:center">이번 크리스마스 선물은<br>나한테 받기로 했다.</p>
+      <p style="margin:0;font-size:14px;line-height:1.6;color:#6E5240;text-align:center">올해 끝내지 못한 일들을 정리해<br>상자에 포장하고, 크리스마스에 열어봐요.</p>
+    </div>
+  </div>
+
+  <div style="position:relative;display:flex;flex-direction:column;gap:8px;width:100%">
+    <button style="height:58px;border:none;border-radius:999px;background:#1E5A3C;color:#FFF8EC;font-family:'Jua',sans-serif;font-size:19px;outline:2px dashed rgba(243,233,210,.6);outline-offset:-7px;box-shadow:0 0 0 4px #FFF8EC,0 7px 0 4px #123D28">상자 포장 시작하기</button>
+    <button style="align-self:center;height:44px;padding:0 12px;border:none;background:none;color:#FFF8EC;font-family:'Gowun Dodum',sans-serif;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-shadow:0 1px 2px rgba(0,0,0,.5)">12/25로 건너뛰기 (데모)</button>
+  </div>
+</div>
+</body>
+</html>

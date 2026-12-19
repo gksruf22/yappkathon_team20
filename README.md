@@ -19,24 +19,26 @@ npm run dev
 
 ## 화면
 
-| 경로 | 화면 |
-|---|---|
-| `/` | HOME |
-| `/empty` | 비우기 |
-| `/decide` | 정하기 |
-| `/gift` | 선물 |
-| `/letter` | 편지 |
-| `/tree` | 트리 아래 |
-| `/open` | 개봉 |
-| `/share` | 공유 |
+화면 명세는 [docs/FE/SCREENS.md](./docs/FE/SCREENS.md), 디자인 토큰 원본은 [docs/FE/tokens.css](./docs/FE/tokens.css)입니다.
+
+| 경로 | 화면 | 들어갈 수 있는 조건 |
+|---|---|---|
+| `/` | 홈 | |
+| `/empty` | 1. 비우기 | 포장 전 |
+| `/decide` | 2. 정하기 | 포장 전, 항목 1개 이상 |
+| `/wrap` | 3. 포장하기 | 포장 전, 모든 항목을 정함 |
+| `/tree` | 트리 아래 | 포장 후 |
+| `/open` | 개봉 | 12/25 이후 또는 데모 |
+| `/share` | 공유 | 12/25 이후 또는 데모 |
 
 ## 구조
 
 ```
 src/
-  app/          라우트 (비우기~공유는 (flow) 그룹에서 레이아웃 공유)
-  components/   공용 컴포넌트
-  lib/          상수·카피, 날짜 계산, 데모 시드
+  app/(input)/  비우기 · 정하기 · 포장하기 (오트밀 배경)
+  app/(knit)/   트리 아래 · 개봉 · 공유 (니트 배경)
+  components/   공용 컴포넌트 (선물 상자, 눈, 아이콘 등)
+  lib/          상수·카피, 날짜 계산, 첫걸음 템플릿, 데모 시드
   store/        zustand 스토어 (localStorage에 자동 저장)
   types/        데이터 모델
 ```
