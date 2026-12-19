@@ -27,7 +27,7 @@ export default function DecidePage() {
           </>
         }
       >
-        <p className="text-[15px] leading-[1.6] text-cocoa-soft">
+        <p className="text-[15px] leading-[1.6] text-cream">
           이어가는 건 시작 카드로, 보관하는 건 그대로 상자에 들어가요. 내려놓은
           건 두고 가요.
         </p>

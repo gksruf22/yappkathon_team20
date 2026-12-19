@@ -17,12 +17,12 @@ export function StepHeader({
   children?: ReactNode;
 }) {
   return (
-    <header className="flex flex-col gap-[22px]">
+    <header className="flex flex-col gap-[18px]">
       <div className="flex items-center justify-between">
         <Link
           href={backHref}
           aria-label="뒤로"
-          className="flex size-11 items-center justify-center rounded-full bg-white"
+          className="flex size-11 items-center justify-center rounded-full bg-paper text-cocoa [text-shadow:none]"
         >
           <BackIcon />
         </Link>
@@ -31,7 +31,7 @@ export function StepHeader({
             <span
               key={n}
               className={`h-2 rounded-full ${n === step ? "w-7" : "w-2"} ${
-                n <= step ? "bg-evergreen" : "bg-cream-stitch"
+                n <= step ? "bg-butter" : "bg-snow/40"
               }`}
             />
           ))}
@@ -39,7 +39,7 @@ export function StepHeader({
         <span className="w-11" />
       </div>
       <div className="flex flex-col gap-2">
-        <span className="font-title text-[15px] text-berry">
+        <span className="font-title text-[15px] text-butter">
           {step}. {label}
         </span>
         <h1 className="font-title text-[28px] leading-[1.35]">{title}</h1>

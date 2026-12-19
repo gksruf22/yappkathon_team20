@@ -12,7 +12,7 @@ export function DecideCard({ item }: { item: Item }) {
   const { id, title, decision } = item;
 
   return (
-    <section className="card relative flex flex-col gap-3">
+    <section className="relative flex flex-col gap-3 border-b border-snow/30 pb-6">
       <h2
         className={`w-fit font-title text-[19px] ${decision === "LET_GO" ? "melt" : ""}`}
       >
@@ -36,8 +36,8 @@ export function DecideCard({ item }: { item: Item }) {
 
       {decision === "CONTINUE" && <FirstStep item={item} />}
       {decision === "KEEP" && (
-        <p className="flex items-center gap-2.5 rounded-2xl bg-oatmeal px-3.5 py-3 text-[15px]">
-          <span className="relative text-gold-dark">
+        <p className="flex items-center gap-2.5 text-[15px]">
+          <span className="relative text-gold-light">
             <span
               aria-hidden="true"
               className="drop-in absolute left-1 top-0 size-2.5 rounded-sm bg-gold"
@@ -50,7 +50,7 @@ export function DecideCard({ item }: { item: Item }) {
       {decision === "LET_GO" && (
         <>
           <MeltingSnow />
-          <p className="rounded-2xl bg-oatmeal px-3.5 py-3 text-[15px]">
+          <p className="text-[15px] text-cream">
             눈처럼 사라졌어요. 상자에 넣지 않아요
           </p>
         </>
@@ -66,11 +66,11 @@ function FirstStep({ item }: { item: Item }) {
     updateItem(item.id, { firstStep });
 
   return (
-    <div className="flex flex-col gap-2 rounded-[20px] bg-oatmeal p-3.5">
+    <div className="flex flex-col gap-2">
       {/* TODO: /api/first-step 연결 후 "· AI 제안, 고쳐 써도 돼요"로 변경 */}
       <label
         htmlFor={inputId}
-        className="flex items-center gap-1.5 text-[13px] text-evergreen"
+        className="flex items-center gap-1.5 text-[13px] text-butter"
       >
         <SproutIcon />
         내년의 작은 첫걸음 · 고쳐 써도 돼요
@@ -83,7 +83,7 @@ function FirstStep({ item }: { item: Item }) {
             type="button"
             aria-pressed={selected}
             onClick={() => setFirstStep(step)}
-            className={`min-h-11 rounded-[14px] border-2 bg-white px-3.5 text-left text-[15px] ${
+            className={`min-h-11 rounded-[14px] border-2 bg-paper px-3.5 text-left text-[15px] ${
               selected ? "border-evergreen" : "border-cream"
             }`}
           >
@@ -98,7 +98,7 @@ function FirstStep({ item }: { item: Item }) {
         onChange={(event) => setFirstStep(event.target.value)}
         maxLength={30}
         placeholder="직접 적어도 돼요"
-        className="h-12 rounded-[14px] border-2 border-dashed border-cream-stitch bg-white px-3.5 placeholder:text-cocoa-soft/70"
+        className="h-12 rounded-[14px] border-2 border-dashed border-cream-stitch bg-paper px-3.5 placeholder:text-cocoa-soft"
       />
     </div>
   );

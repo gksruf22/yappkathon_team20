@@ -35,11 +35,11 @@ export default function EmptyPage() {
           </>
         }
       >
-        <p className="text-[15px] text-cocoa-soft">하나도 없어도 괜찮아요.</p>
+        <p className="text-[15px] text-cream">하나도 없어도 괜찮아요.</p>
       </StepHeader>
 
       <section className="flex flex-col gap-2.5">
-        <h2 className="text-sm text-cocoa-soft">이런 거 있지 않아요?</h2>
+        <h2 className="text-sm text-cream">이런 거 있지 않아요?</h2>
         <div className="flex flex-wrap gap-2">
           {SUGGESTED_ITEMS.map((title) => {
             const added = items.find((item) => item.title === title);
@@ -50,7 +50,7 @@ export default function EmptyPage() {
                 aria-pressed={Boolean(added)}
                 onClick={() => (added ? removeItem(added.id) : addItem(title))}
                 className={`min-h-11 rounded-full border-2 px-4 text-[15px] ${
-                  added ? "border-gold bg-butter" : "border-cream bg-white"
+                  added ? "border-gold bg-butter" : "border-cream bg-paper"
                 }`}
               >
                 {title}
@@ -62,7 +62,7 @@ export default function EmptyPage() {
       </section>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-2">
-        <label htmlFor="own-item" className="text-sm text-cocoa-soft">
+        <label htmlFor="own-item" className="text-sm text-cream">
           직접 적기
         </label>
         <div className="flex gap-2">
@@ -72,7 +72,7 @@ export default function EmptyPage() {
             onChange={(event) => setDraft(event.target.value)}
             maxLength={30}
             placeholder="예: 블로그 꾸준히 쓰기"
-            className="h-[52px] min-w-0 flex-1 rounded-[18px] border-2 border-cream bg-white px-4 placeholder:text-cocoa-soft/70"
+            className="h-[52px] min-w-0 flex-1 rounded-[18px] border-2 border-cream bg-paper px-4 placeholder:text-cocoa-soft"
           />
           <button
             type="submit"
@@ -85,7 +85,7 @@ export default function EmptyPage() {
       </form>
 
       {items.length > 0 && (
-        <section className="card flex flex-col gap-2.5">
+        <section className="flex flex-col gap-2.5">
           <div className="flex items-center justify-between">
             <h2 className="font-title text-lg">아직 끝내지 못한 일</h2>
             <span className="rounded-full bg-cream px-2.5 py-0.5 font-title text-[15px] text-berry">
@@ -96,14 +96,14 @@ export default function EmptyPage() {
             {items.map((item) => (
               <li
                 key={item.id}
-                className="flex min-h-12 items-center justify-between rounded-2xl bg-oatmeal pl-3.5 pr-1"
+                className="flex min-h-12 items-center justify-between border-b border-snow/30 pr-1"
               >
                 {item.title}
                 <button
                   type="button"
                   aria-label={`${item.title} 지우기`}
                   onClick={() => removeItem(item.id)}
-                  className="flex size-11 shrink-0 items-center justify-center text-cocoa-soft"
+                  className="flex size-11 shrink-0 items-center justify-center text-cream"
                 >
                   <CloseIcon />
                 </button>

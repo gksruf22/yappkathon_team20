@@ -24,7 +24,7 @@ export default function WrapPage() {
   const packedCount = items.filter((i) => i.decision !== "LET_GO").length;
   const ribbonClass = (selected: boolean) =>
     `min-h-11 rounded-full border-2 px-3.5 text-sm ${
-      selected ? "border-gold bg-butter" : "border-cream bg-white"
+      selected ? "border-gold bg-butter" : "border-cream bg-paper"
     }`;
 
   return (
@@ -113,17 +113,17 @@ export default function WrapPage() {
             onChange={(event) => updateWrapping({ ribbon: event.target.value })}
             maxLength={30}
             placeholder="나에게 주고 싶은 것"
-            className="h-[52px] rounded-[18px] border-2 border-cream bg-white px-4 placeholder:text-cocoa-soft/70"
+            className="h-[52px] rounded-[18px] border-2 border-cream bg-paper px-4 placeholder:text-cocoa-soft"
           />
         )}
       </section>
 
-      <section className="card flex flex-col gap-2.5">
+      <section className="flex flex-col gap-2.5">
         <label
           htmlFor="letter"
           className="flex items-center gap-2 font-title text-lg"
         >
-          <span className="text-berry">
+          <span className="text-butter">
             <MailIcon />
           </span>
           편지 · 올해의 나에게
@@ -135,9 +135,9 @@ export default function WrapPage() {
           onChange={(event) => updateWrapping({ letter: event.target.value })}
           maxLength={300}
           placeholder="올해의 나에게 하고 싶은 말"
-          className="resize-none rounded-[18px] border-2 border-cream bg-oatmeal p-3.5 leading-[1.7] placeholder:text-cocoa-soft/70"
+          className="resize-none rounded-[18px] border-2 border-cream bg-oatmeal p-3.5 leading-[1.7] placeholder:text-cocoa-soft"
         />
-        <span className="text-[13px] text-cocoa-soft">
+        <span className="text-[13px] text-cream">
           12월 25일에 상자와 함께 열려요
         </span>
       </section>

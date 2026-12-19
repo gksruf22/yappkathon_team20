@@ -25,7 +25,9 @@
   --strawberry: #F7A8B8;      /* 볼터치, 하이라이트 */
   --butter: #FFE59A;          /* 반짝이, D-day 배지, 강조 칩 */
   --snow: #FFF8EC;            /* 눈, 스티커 테두리, 선물 태그 */
-  --oatmeal: #F7F0E1;         /* 입력 화면 배경 */
+  --oatmeal: #F7F0E1;         /* 입력 화면의 안쪽 면 */
+  --paper: #FFFFFF;           /* 카드, 입력창, 선택 안 된 칩 */
+  --knit-deep: #5E0E16;       /* 넓은 화면에서 니트 이미지 양옆을 채우는 색 */
   --berry: #8E2A22;           /* 강조 글자 */
 
   /* ---- 3분류 의미색 (항상 이 조합) ---- */
@@ -54,14 +56,25 @@
 }
 
 /* ---------- 배경 ---------- */
-/* 홈 · 트리 아래 · 개봉 · 공유 화면에만 */
+/* 모든 화면의 바탕 */
 .bg-knit {
   background-color: var(--knit-red);
-  background-image: url('/knit-red.png'); /* 이음새 없는 타일, 3x 해상도 */
-  background-size: 56px 64px;
-  background-repeat: repeat;
+  background-image: url('/bg-knit.jpg'); /* 케이블 니트 + 자수 트리 (736×1308) */
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
 }
-/* 비우기 · 정하기 · 포장하기 화면 */
+/* 화면 전체 바탕: 뷰포트에 고정해서 화면을 넘어가도, 페이지가 길어도 같은 그림으로 보인다 */
+.bg-knit-page { position: relative; isolation: isolate; background-color: var(--knit-deep); }
+.bg-knit-page::before {
+  content: ""; position: fixed; inset: 0; z-index: -1;
+  background: url('/bg-knit.jpg') center top / cover no-repeat;
+}
+/* 넓은 화면: 세로 이미지를 늘리지 않고 가운데 한 장으로 둔다 */
+@media (min-width: 640px) {
+  .bg-knit-page::before { inset: 0 auto; left: 50%; width: 480px; transform: translateX(-50%); }
+}
+/* 비우기 · 정하기 · 포장하기 화면의 종이 패널 (니트 위에 얹는다) */
 .bg-oatmeal { background: var(--oatmeal); }
 
 /* ---------- 로고: 스노우 글자 + 초록 스티커 테두리 ---------- */
@@ -118,9 +131,10 @@
 /* 니트 위 보조 행동 (예: 12/25로 건너뛰기) */
 .link-on-knit {
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 18px;
   border: none;
-  background: none;
+  border-radius: var(--radius-pill);
+  background: rgba(59, 36, 22, .78); /* 코코아 스크림: 니트 위 글자는 바탕 위에 */
   color: var(--snow);
   font-family: var(--font-body);
   font-size: 15px;
@@ -149,7 +163,7 @@
 
 /* 오트밀 화면의 카드 */
 .card {
-  background: #FFFFFF;
+  background: var(--paper);
   border-radius: var(--radius-lg);
   padding: 18px;
   box-shadow: 0 6px 0 rgba(59, 36, 22, .08);
@@ -169,7 +183,7 @@
 .pill-continue { background: var(--continue-bg); color: var(--continue-fg); }
 .pill-keep     { background: var(--keep-bg);     color: var(--keep-fg); }
 .pill-letgo    { background: var(--letgo-bg);    color: var(--letgo-fg); border-color: var(--cream-stitch); }
-.pill-off      { background: #FFFFFF; color: var(--cocoa-soft); border-color: #E6DCC6; }
+.pill-off      { background: var(--paper); color: var(--cocoa-soft); border-color: #E6DCC6; }
 
 /* D-day 배지: 버터 원 + 금색 점선 + 스노우 링, 살짝 흔들림 */
 .dday {
@@ -216,6 +230,7 @@
   --color-butter: var(--butter);
   --color-snow: var(--snow);
   --color-oatmeal: var(--oatmeal);
+  --color-paper: var(--paper);
   --color-berry: var(--berry);
   --font-title: var(--font-display);
 }
@@ -232,7 +247,13 @@ body {
 button { cursor: pointer; }
 button:disabled { cursor: default; }
 :focus-visible { outline: 3px solid var(--butter); outline-offset: 3px; }
-.bg-oatmeal :focus-visible { outline-color: var(--evergreen); }
+.card :focus-visible, .bg-oatmeal :focus-visible { outline-color: var(--evergreen); }
+
+/* 입력 화면: 블록 없이 니트 위에 바로. 글자는 스노우 + 어두운 그림자, 입력 요소만 밝은 바탕 */
+.knit-flat { color: var(--snow); text-shadow: 0 1px 3px rgba(40, 8, 10, .75); }
+:where(.knit-flat) :is(input, textarea, button) { color: var(--cocoa); text-shadow: none; }
+.knit-flat :is(.btn-primary, .btn-secondary) { text-shadow: none; }
+.knit-flat :focus-visible { outline-color: var(--butter); }
 
 /* 링크로 쓰는 메인 CTA도 버튼과 같은 모양으로 */
 .btn-primary { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; }
