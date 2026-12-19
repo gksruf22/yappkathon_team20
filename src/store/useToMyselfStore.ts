@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { DEMO_MODE, OPEN_DATE } from "@/lib/constants";
-import { createSeed, createSeedGifts } from "@/lib/seed";
+import { createSeed } from "@/lib/seed";
 import type { Box, Item, ReceivedGift } from "@/types";
 
 interface ToMyselfState extends Box {
@@ -62,15 +62,12 @@ export const useToMyselfStore = create<ToMyselfState & ToMyselfActions>()(
       removeItem: (id) =>
         set((state) => ({ items: state.items.filter((i) => i.id !== id) })),
       updateWrapping: (patch) => set(patch),
-      // 서버가 없을 때도 쌓인 상자를 볼 수 있게, 비어 있으면 서비스가 보낸 선물을 둔다
-      pack: (today) =>
-        set((state) => ({ packedAt: today, gifts: state.gifts.length ? state.gifts : createSeedGifts() })),
+      pack: (today) => set({ packedAt: today }),
       hydrate: (box) => set(box),
       // 이미 포장한 상자가 있으면 그 상자를 열고, 없으면 시드 상자를 연다
       skipToChristmas: (today) =>
         set((state) => ({
           ...(state.packedAt ? {} : createSeed(today)),
-          gifts: state.gifts.length ? state.gifts : createSeedGifts(),
           demoUnlocked: true,
         })),
       setGifts: (gifts) => set({ gifts }),
