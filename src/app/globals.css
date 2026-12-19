@@ -299,9 +299,9 @@
   .cta-dock {
     position: sticky; bottom: 0; z-index: 5;
     margin-inline: -20px; padding: 18px 20px calc(14px + env(safe-area-inset-bottom));
-    background: linear-gradient(to bottom, rgb(20 23 56 / 0), rgb(20 23 56 / .94) 22px);
-    /* 넓은 화면에서 띠의 좌우 끝이 각지게 보이지 않도록 흐리게 */
-    mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+    /* 흐림 없이 단단한 띠: 픽셀 스타일에 맞춰 위쪽에 굵은 선 */
+    background: var(--knit-deep);
+    border-top: 3px solid var(--ink);
   }
 
   /* 키보드 사용자용: 첫 Tab에서만 나타난다 */
