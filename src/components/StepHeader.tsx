@@ -11,7 +11,8 @@ export function StepHeader({
   children,
 }: {
   step: 1 | 2 | 3;
-  label: string;
+  /** 없으면 "1. 제목"처럼 번호를 제목 앞에 붙인다 */
+  label?: string;
   title: ReactNode;
   backHref: string;
   children?: ReactNode;
@@ -39,10 +40,15 @@ export function StepHeader({
         <span className="w-11" />
       </div>
       <div className="flex flex-col gap-2">
-        <span className="font-title text-[15px] text-butter">
-          {step}. {label}
-        </span>
-        <h1 className="font-title text-[22px] leading-[1.35]">{title}</h1>
+        {label && (
+          <span className="font-title text-[15px] text-butter">
+            {step}. {label}
+          </span>
+        )}
+        <h1 className="font-title text-[22px] leading-[1.35]">
+          {!label && `${step}. `}
+          {title}
+        </h1>
         {children}
       </div>
     </header>

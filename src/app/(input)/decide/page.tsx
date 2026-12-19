@@ -25,15 +25,8 @@ export default function DecidePage() {
     <>
       <StepHeader
         step={2}
-        label="정하기"
         backHref={ROUTES.empty}
-        title={
-          <>
-            하나씩
-            <br />
-            정해요
-          </>
-        }
+        title="하나씩 어떻게 할지 정해봐요"
       >
         <div className="flex flex-col gap-2 text-[15px] leading-[1.6] text-cream">
           <p>목표마다 셋 중 하나를 골라요.</p>

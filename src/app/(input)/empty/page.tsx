@@ -27,7 +27,6 @@ export default function EmptyPage() {
     <>
       <StepHeader
         step={1}
-        label="비우기"
         backHref={ROUTES.home}
         title={
           <>
