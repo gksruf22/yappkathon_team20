@@ -179,10 +179,10 @@ export default function GiftPage() {
             )}
 
             <div className="flex gap-2">
-              <button type="button" onClick={() => setTarget(null)} className="btn-secondary">
+              <button type="button" onClick={() => setTarget(null)} className="btn-secondary !h-[58px] shrink-0 whitespace-nowrap">
                 닫기
               </button>
-              <button type="button" onClick={send} disabled={busy || !message.trim() || blocked} className="btn-primary">
+              <button type="button" onClick={send} disabled={busy || !message.trim() || blocked} className="btn-primary !w-auto min-w-0 flex-1 !px-4">
                 {busy ? "보내는 중" : "보내기"}
               </button>
             </div>
