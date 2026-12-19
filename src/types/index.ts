@@ -1,31 +1,27 @@
-// PLAN.md 9장 데이터 모델
+// docs/FE/SCREENS.md "데이터"
 
 export type Decision = "CONTINUE" | "KEEP" | "LET_GO";
 
 export interface Item {
   id: string;
   title: string;
-  reason?: string;
-  /** 비우기 단계에서는 아직 정하지 않았으므로 null */
-  decision: Decision | null;
-  /** 이어가기(CONTINUE)일 때만: 내년의 작은 첫걸음 */
+  decision?: Decision;
+  /** 이어가기일 때만: 내년의 작은 첫걸음 */
   firstStep?: string;
 }
 
-export type WrapColor = "berry" | "forest" | "gold" | "night";
+export type WrapColor =
+  | "evergreen"
+  | "knit"
+  | "gold"
+  | "cream"
+  | "strawberry";
 
-export interface Gift {
-  text: string;
+export interface Box {
+  items: Item[];
+  ribbon: string;
   wrapColor: WrapColor;
-}
-
-export interface Letter {
-  /** 카드 A. 올해의 나에게: 크리스마스에 개봉 */
-  toThisYear: string;
-  /** 내년에 이루고 싶은 작은 소망 */
-  wishNextYear?: string;
-  /** 카드 B. 미래의 나에게: openDate에 개봉 */
-  toFuture: string;
-  /** 카드 B 도착일, 로컬 날짜 YYYY-MM-DD */
-  openDate: string;
+  letter: string;
+  /** 포장한 날 (로컬 YYYY-MM-DD). 포장 전이면 null */
+  packedAt: string | null;
 }

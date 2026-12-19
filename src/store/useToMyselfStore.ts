@@ -1,50 +1,49 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { DEMO_MODE } from "@/lib/constants";
-import { getChristmas } from "@/lib/date";
+import { DEMO_MODE, OPEN_DATE, RIBBON_PRESETS } from "@/lib/constants";
 import { createSeed } from "@/lib/seed";
-import type { Gift, Item, Letter } from "@/types";
+import type { Box, Item } from "@/types";
 
-interface ToMyselfData {
-  items: Item[];
-  gift: Gift | null;
-  letter: Letter | null;
-  /** 트리 아래에 선물을 놓아둔 날짜 (YYYY-MM-DD) */
-  placedAt: string | null;
+interface ToMyselfState extends Box {
   /** 데모: "12/25로 건너뛰기"를 눌렀는지 */
   demoUnlocked: boolean;
 }
 
 interface ToMyselfActions {
-  addItem: (title: string, reason?: string) => void;
+  addItem: (title: string) => void;
   updateItem: (id: string, patch: Partial<Omit<Item, "id">>) => void;
   removeItem: (id: string) => void;
-  setGift: (gift: Gift) => void;
-  setLetter: (letter: Letter) => void;
-  placeGift: (today: string) => void;
+  updateWrapping: (
+    patch: Partial<Pick<Box, "ribbon" | "wrapColor" | "letter">>,
+  ) => void;
+  pack: (today: string) => void;
   skipToChristmas: (today: string) => void;
   reset: () => void;
 }
 
-const initialData: ToMyselfData = {
+const initialState: ToMyselfState = {
   items: [],
-  gift: null,
-  letter: null,
-  placedAt: null,
+  ribbon: RIBBON_PRESETS[0],
+  wrapColor: "evergreen",
+  letter: "",
+  packedAt: null,
   demoUnlocked: false,
 };
 
-export const useToMyselfStore = create<ToMyselfData & ToMyselfActions>()(
+// crypto.randomUUID는 http로 여는 휴대폰 테스트(LAN IP)에서 쓸 수 없다
+const createId = () =>
+  `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+
+export const useToMyselfStore = create<ToMyselfState & ToMyselfActions>()(
   persist(
     (set) => ({
-      ...initialData,
-      addItem: (title, reason) =>
-        set((state) => ({
-          items: [
-            ...state.items,
-            { id: crypto.randomUUID(), title, reason, decision: null },
-          ],
-        })),
+      ...initialState,
+      addItem: (title) =>
+        set((state) =>
+          state.items.some((item) => item.title === title)
+            ? state
+            : { items: [...state.items, { id: createId(), title }] },
+        ),
       updateItem: (id, patch) =>
         set((state) => ({
           items: state.items.map((item) =>
@@ -53,40 +52,30 @@ export const useToMyselfStore = create<ToMyselfData & ToMyselfActions>()(
         })),
       removeItem: (id) =>
         set((state) => ({ items: state.items.filter((i) => i.id !== id) })),
-      setGift: (gift) => set({ gift }),
-      setLetter: (letter) => set({ letter }),
-      placeGift: (today) => set({ placedAt: today }),
-      // 직접 작성한 내용이 있으면 그대로 두고, 빈 곳만 시드로 채운다
+      updateWrapping: (patch) => set(patch),
+      pack: (today) => set({ packedAt: today }),
+      // 이미 포장한 상자가 있으면 그 상자를 열고, 없으면 시드 상자를 연다
       skipToChristmas: (today) =>
-        set((state) => {
-          if (!DEMO_MODE) return state;
-          const seed = createSeed(today);
-          const isUntouched =
-            state.items.length === 0 && !state.gift && !state.letter;
-          return {
-            items: isUntouched ? seed.items : state.items,
-            gift: state.gift ?? seed.gift,
-            letter: state.letter ?? seed.letter,
-            placedAt: state.placedAt ?? today,
-            demoUnlocked: true,
-          };
-        }),
-      reset: () => set(initialData),
+        set((state) => ({
+          ...(state.packedAt ? {} : createSeed(today)),
+          demoUnlocked: true,
+        })),
+      reset: () => set(initialState),
     }),
     {
       name: "to-myself",
-      version: 1,
+      version: 2,
+      // v1은 화면 명세 이전의 개발용 구조라 버린다
+      migrate: () => initialState as ToMyselfState & ToMyselfActions,
       storage: createJSONStorage(() => localStorage),
     },
   ),
 );
 
-/** 선물을 열 수 있는지: 놓아둔 뒤 맞이하는 첫 크리스마스부터 */
-export function canOpenGift(
-  state: Pick<ToMyselfData, "placedAt" | "demoUnlocked">,
+export function canOpenBox(
+  state: Pick<ToMyselfState, "packedAt" | "demoUnlocked">,
   today: string,
 ): boolean {
-  if (!state.placedAt) return false;
-  if (DEMO_MODE && state.demoUnlocked) return true;
-  return today >= getChristmas(state.placedAt);
+  if (!state.packedAt) return false;
+  return (DEMO_MODE && state.demoUnlocked) || today >= OPEN_DATE;
 }

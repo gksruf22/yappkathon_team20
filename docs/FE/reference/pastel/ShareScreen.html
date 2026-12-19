@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공유 화면</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4A2E3B}a:hover{color:#2E1B25}
+</style>
+</head>
+<body>
+<div style="width:390px;min-height:980px;box-sizing:border-box;background:#FFFFFF;font-family:'Gowun Dodum',sans-serif;color:#4A2E3B;display:flex;flex-direction:column;align-items:center;gap:18px;padding:40px 15px 32px">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+    <h1 style="margin:0;font-family:'Jua',sans-serif;font-size:26px;font-weight:400">선물 카드가 완성됐어요</h1>
+    <p style="margin:0;font-size:14px;color:#7A5566">끝내지 못한 일 목록은 카드에 들어가지 않아요</p>
+  </div>
+
+  <div style="width:360px;height:640px;border-radius:28px;overflow:hidden;box-shadow:0 10px 30px rgba(242,140,165,.22)">
+    <iframe src="Share.html" title="공유 카드" style="width:360px;height:640px;border:0"></iframe>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:10px;width:100%;box-sizing:border-box;padding:0 5px">
+    <button style="display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border:none;border-radius:999px;background:#F28CA5;color:#3A2230;font-family:'Jua',sans-serif;font-size:18px;box-shadow:0 6px 0 #E0778F">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3A2230" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+      이미지로 저장하기
+    </button>
+    <div style="display:flex;gap:10px">
+      <button style="flex:1;height:48px;border-radius:999px;background:#FFFFFF;border:2px dashed #F28CA5;color:#4A2E3B;font-family:'Gowun Dodum',sans-serif;font-size:15px">#ToMyself 복사</button>
+      <a href="Home.html" style="flex:1;display:flex;align-items:center;justify-content:center;height:48px;border-radius:999px;background:#FDF0F2;color:#4A2E3B;font-size:15px;text-decoration:none">처음으로</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

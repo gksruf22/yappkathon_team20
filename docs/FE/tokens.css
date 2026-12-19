@@ -1,0 +1,196 @@
+/* =========================================================
+   TO. MYSELF — 디자인 토큰 (니트 × 몽글 믹스)
+   원칙: 색은 니트처럼 강렬하게, 모양은 몽글하게.
+   폰트: <head>에 아래 링크를 넣는다.
+   <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+   ========================================================= */
+
+:root {
+  /* ---- 컬러: 메인 ---- */
+  --knit-red: #C8352F;        /* 니트 배경 */
+  --knit-red-stitch: #B02A25; /* 니트 코 (텍스처 없을 때 대체용) */
+  --evergreen: #1E5A3C;       /* 메인 버튼, 상자 */
+  --evergreen-dark: #123D28;  /* 메인 버튼 그림자 */
+  --evergreen-light: #2E7350; /* 상자 뚜껑 */
+  --gold: #C9A04A;            /* 리본 매듭, 배지 점선 */
+  --gold-light: #E2C27A;      /* 리본, 보관하기 칩 */
+  --gold-dark: #9C7630;
+  --cream: #F3E9D2;           /* 패치, 보조 버튼 */
+  --cream-stitch: #CDB98F;    /* 점선 바늘땀 */
+  --cocoa: #3B2416;           /* 본문 글자 */
+  --cocoa-soft: #6E5240;      /* 보조 글자 */
+
+  /* ---- 컬러: 몽글 포인트 ---- */
+  --strawberry: #F7A8B8;      /* 볼터치, 하이라이트 */
+  --butter: #FFE59A;          /* 반짝이, D-day 배지, 강조 칩 */
+  --snow: #FFF8EC;            /* 눈, 스티커 테두리, 선물 태그 */
+  --oatmeal: #F7F0E1;         /* 입력 화면 배경 */
+  --berry: #8E2A22;           /* 강조 글자 */
+
+  /* ---- 3분류 의미색 (항상 이 조합) ---- */
+  --continue-bg: var(--evergreen);  --continue-fg: var(--snow);   /* 이어가기 */
+  --keep-bg: var(--gold-light);     --keep-fg: var(--cocoa);      /* 보관하기 */
+  --letgo-bg: var(--snow);          --letgo-fg: var(--cocoa);     /* 내려놓기 (+ 테두리 cream-stitch) */
+
+  /* ---- 타이포 ---- */
+  --font-display: 'Jua', sans-serif;        /* 로고, 제목, 버튼, 소제목 */
+  --font-body: 'Gowun Dodum', sans-serif;   /* 본문, 보조 */
+  --fs-logo: 52px;      /* 44–54 */
+  --fs-h1: 28px;        /* 26–34 */
+  --fs-h2: 18px;        /* 17–19 */
+  --fs-body: 16px;      /* 행간 1.7 */
+  --fs-small: 14px;
+  --fs-caption: 13px;
+  --lh-body: 1.7;
+
+  /* ---- 모양 ---- */
+  --radius-sm: 14px;
+  --radius-md: 22px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --sticker-border: 4px;              /* 스노우 테두리 3–5px */
+  --drop: 0 5px 0 rgba(0, 0, 0, .2);  /* 몽글 그림자: 흐림 없이 아래로만 */
+}
+
+/* ---------- 배경 ---------- */
+/* 홈 · 트리 아래 · 개봉 · 공유 화면에만 */
+.bg-knit {
+  background-color: var(--knit-red);
+  background-image: url('assets/knit-red.png'); /* 이음새 없는 타일, 3x 해상도 */
+  background-size: 56px 64px;
+  background-repeat: repeat;
+}
+/* 비우기 · 정하기 · 포장하기 화면 */
+.bg-oatmeal { background: var(--oatmeal); }
+
+/* ---------- 로고: 스노우 글자 + 초록 스티커 테두리 ---------- */
+.logo {
+  font-family: var(--font-display);
+  font-size: var(--fs-logo);
+  line-height: 1;
+  color: var(--snow);
+  text-shadow:
+    4px 0 0 var(--evergreen), -4px 0 0 var(--evergreen),
+    0 4px 0 var(--evergreen), 0 -4px 0 var(--evergreen),
+    3px 3px 0 var(--evergreen), -3px 3px 0 var(--evergreen),
+    3px -3px 0 var(--evergreen), -3px -3px 0 var(--evergreen),
+    0 9px 0 var(--evergreen-dark);
+}
+
+/* ---------- 위계 규칙 ----------
+   1) 점선 바늘땀 + 스노우 링 + 두꺼운 그림자는 "메인 CTA에만" 쓴다.
+   2) 텍스트 블록은 선물 태그(.tag)로 가볍게: 바늘땀 없음, 얇은 그림자.
+   3) 보조 행동은 버튼 모양 없이 밑줄 링크(.link-on-knit).
+   4) 니트 위 글자는 반드시 태그/패치 안에. 금색 위 글자는 코코아.
+   -------------------------------------- */
+
+/* 메인 CTA */
+.btn-primary {
+  height: 58px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--evergreen);
+  color: var(--snow);
+  font-family: var(--font-display);
+  font-size: 19px;
+  outline: 2px dashed rgba(243, 233, 210, .6);
+  outline-offset: -7px;
+  box-shadow: 0 0 0 4px var(--snow), 0 7px 0 4px var(--evergreen-dark);
+  cursor: pointer;
+}
+.btn-primary:active { transform: translateY(4px); box-shadow: 0 0 0 4px var(--snow), 0 3px 0 4px var(--evergreen-dark); }
+
+/* 오트밀 화면의 보조 버튼 */
+.btn-secondary {
+  height: 52px;
+  padding: 0 22px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--cream);
+  color: var(--berry);
+  font-family: var(--font-display);
+  font-size: 17px;
+  box-shadow: 0 5px 0 var(--cream-stitch);
+  cursor: pointer;
+}
+
+/* 니트 위 보조 행동 (예: 12/25로 건너뛰기) */
+.link-on-knit {
+  min-height: 44px;
+  padding: 0 12px;
+  border: none;
+  background: none;
+  color: var(--snow);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .5);
+  cursor: pointer;
+}
+
+/* 선물 태그 (니트 위 텍스트 블록) — 위에 끈 구멍, 살짝 기울임 */
+.tag {
+  position: relative;
+  background: var(--snow);
+  color: var(--cocoa);
+  border-radius: 18px 18px 26px 26px;
+  padding: 30px 20px 18px;
+  box-shadow: var(--drop);
+  transform: rotate(-2deg);
+}
+.tag::before { /* 끈 구멍 */
+  content: ""; position: absolute; left: 50%; top: 10px;
+  width: 12px; height: 12px; margin-left: -6px; border-radius: 999px;
+  background: var(--knit-red-stitch); box-shadow: inset 0 2px 0 rgba(0,0,0,.3);
+}
+
+/* 오트밀 화면의 카드 */
+.card {
+  background: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: 0 6px 0 rgba(59, 36, 22, .08);
+}
+
+/* 크림 칩 (예: '올해의 마지막 선물') */
+.chip {
+  display: inline-flex; align-items: center;
+  font-family: var(--font-display); font-size: 14px;
+  color: var(--berry); background: var(--cream);
+  border-radius: var(--radius-pill); padding: 7px 16px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .2);
+}
+
+/* 3분류 칩 */
+.pill { height: 40px; padding: 0 16px; border-radius: var(--radius-pill); font-family: var(--font-display); font-size: 15px; border: 2px solid transparent; }
+.pill-continue { background: var(--continue-bg); color: var(--continue-fg); }
+.pill-keep     { background: var(--keep-bg);     color: var(--keep-fg); }
+.pill-letgo    { background: var(--letgo-bg);    color: var(--letgo-fg); border-color: var(--cream-stitch); }
+.pill-off      { background: #FFFFFF; color: var(--cocoa-soft); border-color: #E6DCC6; }
+
+/* D-day 배지: 버터 원 + 금색 점선 + 스노우 링, 살짝 흔들림 */
+.dday {
+  width: 74px; height: 74px; border-radius: 999px; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--butter); border: 5px dotted var(--gold);
+  box-shadow: 0 0 0 4px var(--snow), 0 6px 0 4px rgba(0, 0, 0, .2);
+  font-family: var(--font-display); font-size: 22px; color: var(--berry);
+  animation: dday-wob 2.6s ease-in-out infinite;
+}
+
+/* 스티커 공통: 스노우 테두리 + 아래 그림자 */
+.sticker { border: var(--sticker-border) solid var(--snow); box-shadow: 0 4px 0 rgba(0, 0, 0, .22); }
+
+/* 눈송이: 동그라미, 천천히 떨어짐 */
+.flake { position: absolute; border-radius: 999px; background: var(--snow); box-shadow: 0 2px 0 rgba(0,0,0,.18); animation: fall linear infinite; }
+
+@keyframes fall { from { transform: translateY(-40px); } to { transform: translateY(100vh); } }
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+@keyframes dday-wob { 0%,100% { transform: rotate(-10deg); } 50% { transform: rotate(-2deg); } }
+.bob { animation: bob 3.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flake, .bob, .dday { animation: none; }
+}

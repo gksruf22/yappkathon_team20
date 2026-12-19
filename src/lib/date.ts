@@ -12,36 +12,14 @@ export function getToday(): string {
   return toDateKey(new Date());
 }
 
-/** 기준일 당일을 포함해 다가오는 크리스마스 */
-export function getChristmas(from: string): string {
-  const year = Number(from.slice(0, 4));
-  const christmas = `${year}-12-25`;
-  return from <= christmas ? christmas : `${year + 1}-12-25`;
+/** 12/25까지 남은 날. 당일부터는 D-DAY */
+export function formatDday(target: string, today: string): string {
+  const days = Math.round((Date.parse(target) - Date.parse(today)) / 86_400_000);
+  return days > 0 ? `D-${days}` : "D-DAY";
 }
 
-/** 남은 일수. 당일은 0, 지났으면 음수 */
-export function daysUntil(target: string, today: string): number {
-  return Math.round((Date.parse(target) - Date.parse(today)) / 86_400_000);
-}
-
-export function formatDday(days: number): string {
-  if (days === 0) return "D-DAY";
-  return days > 0 ? `D-${days}` : `D+${-days}`;
-}
-
-function addMonths(from: string, months: number): string {
-  const [year, month, day] = from.split("-").map(Number);
-  // 8/31 + 6개월처럼 해당 일이 없는 달은 말일로 맞춘다
-  const lastDay = new Date(year, month - 1 + months + 1, 0).getDate();
-  return toDateKey(new Date(year, month - 1 + months, Math.min(day, lastDay)));
-}
-
-/** 카드 B 도착일 프리셋 */
-export function getOpenDatePresets(today: string) {
-  const nextYear = Number(getChristmas(today).slice(0, 4)) + 1;
-  return [
-    { label: "새해 첫날", date: `${nextYear}-01-01` },
-    { label: "6개월 뒤", date: addMonths(today, 6) },
-    { label: "내년 크리스마스", date: `${nextYear}-12-25` },
-  ];
+/** "2026-12-19" → "12월 19일" */
+export function formatMonthDay(dateKey: string): string {
+  const [, month, day] = dateKey.split("-").map(Number);
+  return `${month}월 ${day}일`;
 }
