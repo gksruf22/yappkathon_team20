@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Gowun_Dodum, Jua } from "next/font/google";
+import { SoundToggle } from "@/components/SoundToggle";
 import "./globals.css";
 
 const jua = Jua({ weight: "400", subsets: ["latin"], variable: "--font-jua" });
@@ -25,7 +26,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="ko"
       className={`${jua.variable} ${gowunDodum.variable} antialiased`}
     >
-      <body>{children}</body>
+      <body className="relative">
+        {children}
+        <SoundToggle />
+      </body>
     </html>
   );
 }

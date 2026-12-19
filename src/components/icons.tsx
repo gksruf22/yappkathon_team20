@@ -67,6 +67,13 @@ export const LockIcon = () => (
   </Icon>
 );
 
+export const SoundIcon = ({ on }: { on: boolean }) => (
+  <Icon>
+    <path d="M5 10v4h3l4 4V6L8 10z" />
+    {on ? <path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" /> : <path d="M16 10l5 5M21 10l-5 5" />}
+  </Icon>
+);
+
 export const DownloadIcon = () => (
   <Icon>
     <path d="M12 4v11" />

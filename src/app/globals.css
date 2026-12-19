@@ -253,17 +253,56 @@ button:disabled { cursor: default; }
 @keyframes lid-open { to { transform: translate(-14px, -44px) rotate(-18deg); } }
 @keyframes pop { from { transform: translateY(16px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes snow-once { from { transform: translateY(-40px); } to { transform: translateY(105vh); } }
-.bow-left { animation: bow-left .6s .3s ease-in both; }
-.bow-right { animation: bow-right .6s .3s ease-in both; }
-.ribbon-off { animation: ribbon-off .5s .5s ease-in both; }
-.lid-open { transform-origin: 20% 100%; animation: lid-open .7s .9s cubic-bezier(.2, .9, .3, 1.2) both; }
+.bow-left { animation: bow-left .45s ease-in both; }
+.bow-right { animation: bow-right .45s ease-in both; }
+.ribbon-off { animation: ribbon-off .4s .1s ease-in both; }
+.lid-open { transform-origin: 20% 100%; animation: lid-open .7s .4s cubic-bezier(.2, .9, .3, 1.2) both; }
 .pop { animation: pop .7s cubic-bezier(.2, .9, .3, 1.2) both; }
+/* 개봉: 당기는 리본 끈. --pull, --tail-*은 RibbonGift.tsx가 손가락을 따라 바꾼다 */
+.ribbon-gift { --pull: 0; --tail-length: 78px; --tail-angle: 0rad; }
+.ribbon-gift.is-closed { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.ribbon-gift.is-closed[data-dragging] { cursor: grabbing; }
+.ribbon-tail {
+  position: absolute; left: 100px; top: 54px; z-index: 1;
+  width: 20px; height: var(--tail-length);
+  border: 3px solid var(--snow); border-radius: 999px;
+  transform-origin: 50% 0; transform: rotate(var(--tail-angle));
+}
+.ribbon-bead {
+  position: absolute; left: 50%; bottom: -26px;
+  display: flex; align-items: center; justify-content: center;
+  width: 52px; height: 52px; margin-left: -26px;
+  color: var(--berry); background: var(--butter);
+  border: 4px solid var(--snow); border-radius: 999px; box-shadow: 0 4px 0 rgba(0, 0, 0, .22);
+}
+.ribbon-gift:not([data-dragging]) .ribbon-tail { transition: height .4s cubic-bezier(.3, 1.6, .5, 1), transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+.ribbon-gift.is-closed:not([data-dragging]) .ribbon-bead { animation: tug 1.6s ease-in-out infinite; }
+@keyframes tug { 0%, 55%, 100% { transform: translateY(0); } 25% { transform: translateY(12px); } }
+@keyframes tail-off { to { transform: rotate(var(--tail-angle)) translateY(180px); opacity: 0; } }
+.tail-off { pointer-events: none; animation: tail-off .45s ease-in both; }
+
+/* 개봉: 상자가 열리며 퍼지는 빛과 눈 */
+@keyframes open-glow { from { transform: scale(.2); opacity: 0; } 35% { opacity: .9; } to { transform: scale(1); opacity: .45; } }
+.open-glow {
+  position: absolute; left: -70px; top: -90px; width: 360px; height: 360px; border-radius: 999px;
+  background: radial-gradient(circle, var(--butter), transparent 68%);
+  animation: open-glow 1.1s .45s ease-out both;
+}
+@keyframes burst {
+  0% { transform: translate(0, 0) scale(.3); opacity: 0; }
+  8% { opacity: 1; }
+  60% { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), calc(var(--dy) + 90px)) scale(.8); opacity: 0; }
+}
+.burst { position: absolute; left: 104px; top: 80px; z-index: 1; border-radius: 999px; pointer-events: none; animation: burst 1.7s .5s cubic-bezier(.1, .8, .4, 1) both; }
+
 .snow-once { position: absolute; top: 0; border-radius: 999px; background: var(--snow); transform: translateY(-40px); animation: snow-once linear both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .drop-in, .melt, .scatter, .bow-left, .bow-right, .ribbon-off, .lid-open, .pop {
+  .drop-in, .melt, .scatter, .bow-left, .bow-right, .ribbon-off, .lid-open, .pop, .tail-off, .open-glow {
     animation-duration: .01ms;
     animation-delay: 0s !important;
   }
-  .snow-once { display: none; }
+  .snow-once, .burst { display: none; }
+  .ribbon-gift.is-closed:not([data-dragging]) .ribbon-bead { animation: none; }
 }

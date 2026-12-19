@@ -3,7 +3,31 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-const FLAKE_COUNT = 28;
+/** 화면 전체에 눈이 한 번 쏟아진다 */
+export function SnowShower({ count, delay = 0 }: { count: number; delay?: number }) {
+  // pop 애니메이션의 transform 안에서는 fixed가 화면 기준이 아니게 되므로 body에 그린다
+  return createPortal(
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 overflow-hidden"
+    >
+      {Array.from({ length: count }, (_, i) => (
+        <span
+          key={i}
+          className="snow-once"
+          style={{
+            left: `${(i * 37) % 100}%`,
+            width: 6 + (i % 4) * 3,
+            height: 6 + (i % 4) * 3,
+            animationDuration: `${2.6 + (i % 5) * 0.5}s`,
+            animationDelay: `${delay + (i % 7) * 0.18}s`,
+          }}
+        />
+      ))}
+    </div>,
+    document.body,
+  );
+}
 
 /** 이 자리가 화면에 들어오면 눈이 한 번 더 내린다 */
 export function SnowOnce() {
@@ -25,29 +49,7 @@ export function SnowOnce() {
   return (
     <>
       <span ref={ref} aria-hidden="true" className="size-px" />
-      {visible &&
-        // pop 애니메이션의 transform 안에서는 fixed가 화면 기준이 아니게 된다
-        createPortal(
-          <div
-            aria-hidden="true"
-            className="pointer-events-none fixed inset-0 overflow-hidden"
-          >
-            {Array.from({ length: FLAKE_COUNT }, (_, i) => (
-              <span
-                key={i}
-                className="snow-once"
-                style={{
-                  left: `${(i * 37) % 100}%`,
-                  width: 6 + (i % 4) * 3,
-                  height: 6 + (i % 4) * 3,
-                  animationDuration: `${2.6 + (i % 5) * 0.5}s`,
-                  animationDelay: `${(i % 7) * 0.18}s`,
-                }}
-              />
-            ))}
-          </div>,
-          document.body,
-        )}
+      {visible && <SnowShower count={28} />}
     </>
   );
 }

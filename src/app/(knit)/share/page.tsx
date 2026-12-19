@@ -45,7 +45,7 @@ export default function SharePage() {
   };
 
   return (
-    <main className="flex flex-1 flex-col items-center gap-6 pb-9 pt-11">
+    <main className="flex flex-1 flex-col items-center gap-6 pb-9 pt-16">
       <div className="tag flex flex-col items-center gap-1 text-center">
         <h1 className="font-title text-2xl">선물 카드가 완성됐어요</h1>
         <p className="text-sm text-cocoa-soft">

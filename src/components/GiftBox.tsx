@@ -54,6 +54,10 @@ export const WRAP_STYLES: Record<WrapColor, WrapStyle> = {
   },
 };
 
+/** 개봉 화면에서 리본을 당기는 만큼(--pull 0~1) 고리가 처지고 작아진다 */
+const bowTransform = (side: 1 | -1) =>
+  `rotate(calc(${side * 24}deg + ${side * 34}deg * var(--pull, 0))) scale(calc(1 - .3 * var(--pull, 0)))`;
+
 const SNOW = "var(--snow)";
 const WIDTH = 220;
 const HEIGHT = 210;
@@ -129,11 +133,11 @@ export function GiftBox({
         />
         <div
           className={opening ? "bow-left" : undefined}
-          style={part({ ...bow, left: 48, transform: "rotate(-24deg)" })}
+          style={part({ ...bow, left: 48, transform: bowTransform(-1) })}
         />
         <div
           className={opening ? "bow-right" : undefined}
-          style={part({ ...bow, left: 106, transform: "rotate(24deg)" })}
+          style={part({ ...bow, left: 106, transform: bowTransform(1) })}
         />
         <div
           className={opening ? "ribbon-off" : undefined}
