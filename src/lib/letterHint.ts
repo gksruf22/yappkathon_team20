@@ -1,11 +1,11 @@
 // letter-hint API용 프리셋 id, 폴백 문장, 출력 필터. Item/Gift/Letter 타입은 src/types에 있다.
-import { GIFT_PRESETS } from '@/lib/constants'
+import { RIBBON_PRESETS } from '@/lib/constants'
 
-export const PRESET_IDS = ['fresh-start', 'rest-day', 'no-self-blame', 'small-challenge', 'recognition'] as const
+export const PRESET_IDS = ['rest-day', 'no-self-blame', 'fresh-start', 'small-challenge', 'recognition'] as const
 export type PresetId = (typeof PRESET_IDS)[number]
 
-// 프론트의 GIFT_PRESETS와 같은 순서(PRESET_IDS[i] <-> GIFT_PRESETS[i])
-export const PRESET_TEXT = Object.fromEntries(PRESET_IDS.map((id, i) => [id, GIFT_PRESETS[i]])) as Record<PresetId, string>
+// 프론트의 RIBBON_PRESETS와 같은 순서(PRESET_IDS[i] <-> RIBBON_PRESETS[i])
+export const PRESET_TEXT = Object.fromEntries(PRESET_IDS.map((id, i) => [id, RIBBON_PRESETS[i]])) as Record<PresetId, string>
 
 export const FALLBACK: Record<PresetId | 'custom', [string, string]> = {
   'fresh-start': ['다시 시작해도 괜찮아. 언제든 처음처럼 시작할 수 있어.', '여기까지 온 네가 다시 걸음을 뗄 수 있도록, 이 선물을 건네.'],

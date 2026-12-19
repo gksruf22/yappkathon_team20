@@ -14,6 +14,7 @@ import { ROUTES } from "@/lib/constants";
 import { formatMonthDay, getToday } from "@/lib/date";
 import { canOpenBox, useToMyselfStore } from "@/store/useToMyselfStore";
 import { SnowOnce } from "./SnowOnce";
+import { YearReport } from "./YearReport";
 
 /** 상자가 열린 뒤(1.3s)부터 0.15s 간격으로 등장 */
 const popAt = (order: number): CSSProperties => ({
@@ -124,7 +125,13 @@ export default function OpenPage() {
         </div>
       )}
 
-      <div className="pop mt-auto w-full pt-2" style={popAt(5)}>
+      {continued.length + kept.length > 0 && (
+        <div className="pop w-full" style={popAt(5)}>
+          <YearReport items={[...continued, ...kept]} ribbon={ribbon} />
+        </div>
+      )}
+
+      <div className="pop mt-auto w-full pt-2" style={popAt(6)}>
         <Link href={ROUTES.share} className="btn-primary">
           <DownloadIcon />
           선물 카드 저장하기
