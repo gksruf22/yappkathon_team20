@@ -60,12 +60,7 @@ export default function WrapPage() {
       </div>
 
       <section className="flex flex-col gap-2.5">
-        <h2 className="font-title text-lg">
-          포장지
-          <span className="ml-2 text-[15px] text-butter">
-            {WRAP_STYLES[wrapColor]?.label}
-          </span>
-        </h2>
+        <h2 className="font-title text-lg">포장지</h2>
         <div className="flex gap-4 pl-1 pt-1">
           {WRAP_COLORS.map((color) => (
             <button
