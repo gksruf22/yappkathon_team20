@@ -39,13 +39,12 @@ export default function HomePage() {
           <p className="font-title text-[22px] leading-[1.35]">
             이번 크리스마스 선물은
             <br />
-            나에게 주기로 했다.
+            나한테 줘볼까요?
           </p>
           <p className="text-sm leading-[1.6] text-cocoa-soft">
             다들 선물을 주고받는 날, 나는 나에게 선물을 줘요.
-            <br />
-            받은 선물은 12/25에 열려요.
           </p>
+          <p className="text-sm text-cocoa-soft">포장한 상자는 12/25에 열려요.</p>
         </div>
 
         <div className="flex w-full flex-col gap-3">
