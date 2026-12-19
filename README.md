@@ -43,7 +43,7 @@ src/
   types/        데이터 모델
 ```
 
-- 배경 음악은 `public/bgm.mp3`입니다. 이 프로젝트용으로 직접 만든 곡이며, 파일만 바꾸면 교체됩니다.
+- 배경 음악은 `public/bgm.mp3`입니다. 이 프로젝트용으로 직접 만든 8비트 칩튠 곡이며, 파일만 바꾸면 교체됩니다.
 - 데모 모드는 `src/lib/constants.ts`의 `DEMO_MODE`로 켜고 끕니다.
 - 기록은 기기의 `localStorage`(`to-myself` 키)에 저장됩니다.
 - 서버로 나가는 것은 두 가지뿐입니다 (`src/lib/api.ts`, 자세한 내용은 [BACKEND.md](./BACKEND.md)).

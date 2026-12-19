@@ -5,7 +5,8 @@ export function playBgm() {
   if (!bgm) {
     bgm = new Audio("/bgm.mp3");
     bgm.loop = true;
-    bgm.volume = 0.7;
+    // 8비트 칩튠은 사각파라 같은 볼륨에서도 크게 들려서 조금 낮춘다
+    bgm.volume = 0.5;
   }
   // 아직 화면을 누르지 않았으면 거절된다. 다음 터치에서 다시 시도한다
   bgm.play().catch(() => {});
