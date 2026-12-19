@@ -24,7 +24,7 @@ export function CloudSync() {
 
       // 받은 선물은 서버가 기준이다
       const gifts = await loadMyGifts();
-      if (!cancelled && gifts) useToMyselfStore.getState().setGifts(gifts);
+      if (!cancelled && gifts && !useToMyselfStore.getState().demoUnlocked) useToMyselfStore.getState().setGifts(gifts);
 
     })();
 

@@ -81,7 +81,7 @@ export function GiftPile({ myColor, canOpen }: { myColor: WrapColor; canOpen: bo
         ))}
       </div>
       <p className="text-sm text-cream" aria-live="polite">
-        {hint || `내 상자 1개와 받은 선물 ${gifts.length}개${hidden > 0 ? ` (${hidden}개는 위에 가려졌어요)` : ""}`}
+        {hint || (gifts.length === 0 ? "아직 도착한 선물이 없어요" : `내 상자 1개와 받은 선물 ${gifts.length}개${hidden > 0 ? ` (${hidden}개는 위에 가려졌어요)` : ""}`)}
       </p>
 
       {current && (

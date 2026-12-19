@@ -39,18 +39,11 @@ export async function loadMyBox(): Promise<Box | null | undefined> {
 
 type GiftRow = { id: string; wrap_color: string; line: string; from_label: string; opened_at: string | null };
 
-/** 내가 받은 선물. 하나도 없으면 서비스가 보내는 선물을 받고 다시 읽는다. */
+/** 내가 받은 선물. 다른 사람이 놓고 간 것만 온다. */
 export async function loadMyGifts(): Promise<ReceivedGift[] | null> {
   if (!supabase) return null;
-  const read = async () => {
-    const { data, error } = await supabase!.rpc("my_gifts");
-    return error ? null : (data as GiftRow[]);
-  };
-  let rows = await read();
-  if (rows && rows.length === 0) {
-    await supabase.rpc("seed_my_gifts");
-    rows = await read();
-  }
+  const { data, error } = await supabase.rpc("my_gifts");
+  const rows = error ? null : (data as GiftRow[]);
   return (
     rows?.map((r) => ({
       id: r.id,
