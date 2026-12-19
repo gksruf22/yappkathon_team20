@@ -141,7 +141,7 @@ export function IntroModal() {
                   <span key={n} className={`h-2 w-2 border-2 border-ink ${n === i ? "bg-ink" : "bg-transparent"}`} />
                 ))}
               </div>
-              <button type="button" onClick={() => (last ? close() : go(i + 1))} className="btn-primary !min-h-11 !w-auto px-4 text-sm">
+              <button type="button" onClick={() => (last ? close() : go(i + 1))} className="min-h-11 min-w-16 text-right font-title text-sm underline underline-offset-4">
                 {last ? "시작하기" : "다음"}
               </button>
             </div>
