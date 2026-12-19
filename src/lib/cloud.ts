@@ -19,12 +19,14 @@ export async function saveMyBox(box: Box, userId: string): Promise<boolean> {
   return !error;
 }
 
-export async function loadMyBox(): Promise<Box | null> {
-  if (!supabase) return null;
-  const { data } = await supabase
+/** 서버에 없으면 null, 읽기에 실패하면 undefined. */
+export async function loadMyBox(): Promise<Box | null | undefined> {
+  if (!supabase) return undefined;
+  const { data, error } = await supabase
     .from("boxes")
     .select("items, wrap_color, letter, story, packed_at")
     .maybeSingle<Row>();
+  if (error) return undefined;
   if (!data) return null;
   return {
     items: data.items,
