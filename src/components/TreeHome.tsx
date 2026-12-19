@@ -3,11 +3,10 @@
 import Link from "next/link";
 import { Dday } from "@/components/Dday";
 import { GiftPile } from "@/components/GiftPile";
-import { LockIcon, UserIcon } from "@/components/icons";
+import { LockIcon } from "@/components/icons";
+import { ProfileButton } from "@/components/ProfileButton";
 import { PixelSprite, SPRITES } from "@/components/PixelSprite";
 import { ScaleToFit } from "@/components/ScaleToFit";
-import { supabase } from "@/lib/supabase";
-import { useUser } from "@/lib/useUser";
 import { SkipToChristmas } from "@/components/SkipToChristmas";
 import { ROUTES } from "@/lib/constants";
 import { getToday } from "@/lib/date";
@@ -15,16 +14,11 @@ import { canOpenBox, useToMyselfStore } from "@/store/useToMyselfStore";
 
 export function TreeHome() {
   const wrapColor = useToMyselfStore((state) => state.wrapColor);
-  const user = useUser();
   const canOpen = useToMyselfStore((state) => canOpenBox(state, getToday()));
 
   return (
     <main id="main" className="relative flex flex-1 flex-col items-center px-[22px] pb-[30px] pt-11">
-      {supabase && user && (
-        <Link href={ROUTES.profile} aria-label="내 프로필" className="btn-icon absolute left-5 top-6 bg-cream text-berry">
-          <UserIcon />
-        </Link>
-      )}
+      <ProfileButton />
       <span className="chip">TO. MYSELF</span>
       <h1 className="tag mt-5 text-center font-title text-[22px] leading-[1.3]">
         {canOpen ? (

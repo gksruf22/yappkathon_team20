@@ -3,6 +3,7 @@ import { Dday } from "@/components/Dday";
 import { HomeSwitch } from "@/components/HomeSwitch";
 import { GiftBox } from "@/components/GiftBox";
 import { IntroModal } from "@/components/IntroModal";
+import { ProfileButton } from "@/components/ProfileButton";
 import { KnitScreen } from "@/components/KnitScreen";
 import { SkipToChristmas } from "@/components/SkipToChristmas";
 import { StartButton } from "@/components/StartButton";
@@ -13,6 +14,7 @@ export default function HomePage() {
       <ClientOnly>
       <HomeSwitch>
       <main id="main" className="relative flex flex-1 flex-col items-center px-[22px] pb-[30px] pt-11">
+        <ProfileButton />
         <span className="chip">올해의 마지막 선물</span>
         <h1 className="logo mt-4">TO. MYSELF</h1>
 
