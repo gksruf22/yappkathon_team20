@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ClientOnly } from "@/components/ClientOnly";
 import { Dday } from "@/components/Dday";
 import { HomeSwitch } from "@/components/HomeSwitch";
@@ -50,6 +51,9 @@ export default function HomePage() {
         <div className="flex w-full flex-col gap-3">
           <StartButton />
           <SkipToChristmas />
+          <Link href="/about" className="link-on-knit flex items-center justify-center">
+            왜 이런 서비스를 만들었나요?
+          </Link>
         </div>
       </main>
       </HomeSwitch>
