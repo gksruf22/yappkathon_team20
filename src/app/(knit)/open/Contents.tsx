@@ -33,6 +33,20 @@ export function Contents({
 
   return (
     <>
+      <div className="pop" style={popAt(-1)}>
+        <p className="tag text-center font-title text-lg leading-[1.5]">
+          올해 나에게 준 선물은
+          <br />
+          {[
+            continued.length > 0 && `이어갈 용기 ${continued.length}개`,
+            kept.length > 0 && `잠시 둘 용기 ${kept.length}개`,
+            letGoCount > 0 && `놓아줄 용기 ${letGoCount}개`,
+          ]
+            .filter(Boolean)
+            .join(", ")}
+        </p>
+      </div>
+
       <div className="pop" style={popAt(0)}>
         <p className="sticker bg-butter px-5 py-2.5 text-center font-title text-lg text-berry">
           {ribbon}

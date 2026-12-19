@@ -37,11 +37,11 @@
 
   /* ---- 타이포 ---- */
   --font-display: var(--font-gm-bold), sans-serif;        /* 로고, 제목, 버튼, 소제목 */
-  --font-body: var(--font-gm), sans-serif;   /* 본문, 보조 */
+  --font-body: var(--font-gm-bold), sans-serif;   /* 본문, 보조 */
   --fs-logo: 44px;      /* 44–54 */
   --fs-h1: 28px;        /* 26–34 */
   --fs-h2: 18px;        /* 17–19 */
-  --fs-body: 16px;      /* 행간 1.7 */
+  --fs-body: 17px;      /* 행간 1.7 */
   --fs-small: 14px;
   --fs-caption: 13px;
   --lh-body: 1.7;
@@ -58,7 +58,7 @@
 
 /* ---------- 배경: 픽셀 밤하늘 (줄무늬 하늘 + 별) ---------- */
 :root {
-  --stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' shape-rendering='crispEdges'%3E%3Cg fill='%23FFF1E8'%3E%3Crect x='14' y='18' width='2' height='2'/%3E%3Crect x='70' y='8' width='2' height='2'/%3E%3Crect x='98' y='52' width='2' height='2'/%3E%3Crect x='36' y='64' width='2' height='2'/%3E%3Crect x='84' y='100' width='2' height='2'/%3E%3Crect x='8' y='104' width='2' height='2'/%3E%3C/g%3E%3Cg fill='%23FFCF40'%3E%3Crect x='52' y='34' width='4' height='2'/%3E%3Crect x='53' y='33' width='2' height='4'/%3E%3Crect x='108' y='86' width='2' height='2'/%3E%3C/g%3E%3C/svg%3E");
+  --stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' shape-rendering='crispEdges'%3E%3Cg fill='%23FFF1E8' fill-opacity='.45'%3E%3Crect x='14' y='18' width='2' height='2'/%3E%3Crect x='70' y='8' width='2' height='2'/%3E%3Crect x='98' y='52' width='2' height='2'/%3E%3Crect x='36' y='64' width='2' height='2'/%3E%3Crect x='84' y='100' width='2' height='2'/%3E%3Crect x='8' y='104' width='2' height='2'/%3E%3C/g%3E%3Cg fill='%23FFCF40' fill-opacity='.45'%3E%3Crect x='52' y='34' width='4' height='2'/%3E%3Crect x='53' y='33' width='2' height='4'/%3E%3Crect x='108' y='86' width='2' height='2'/%3E%3C/g%3E%3C/svg%3E");
   --sky: var(--stars),
     linear-gradient(#141738 0 20%, #1A1F4D 20% 40%, #222862 40% 60%, #2B3275 60% 80%, #353D86 80%);
 }

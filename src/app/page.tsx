@@ -14,9 +14,9 @@ export default function HomePage() {
 
         <div className="relative mt-[30px]">
           <div className="bob">
-            <GiftBox color="evergreen" scale={1.25} />
+            <GiftBox color="evergreen" scale={1} />
           </div>
-          <span className="dday absolute left-[218px] top-[96px]">
+          <span className="dday absolute left-[173px] top-[72px]">
             <ClientOnly>
               <Dday />
             </ClientOnly>
@@ -25,7 +25,7 @@ export default function HomePage() {
 
         <div className="min-h-12 flex-1" />
 
-        <div className="tag mb-7 flex w-[300px] flex-col items-center gap-1.5 text-center">
+        <div className="tag mb-7 flex w-[330px] flex-col items-center gap-1.5 text-center">
           <span
             aria-hidden="true"
             className="absolute -top-[30px] left-1/2 h-10 w-0.5 -translate-x-1/2 bg-gold-light"
@@ -39,10 +39,18 @@ export default function HomePage() {
             나한테 받기로 했다.
           </p>
           <p className="text-sm leading-[1.6] text-cocoa-soft">
-            올해 끝내지 못한 일들을 정리해
+            다들 선물을 주고받는 날, 나는 나에게 용기를 줘요.
             <br />
-            상자에 포장하고, 크리스마스에 열어봐요.
+            못 이룬 목표를 이어갈 용기, 놓아줄 용기.
           </p>
+          <ol className="mt-1 flex items-center gap-2 font-title text-sm">
+            {["적기", "정하기", "포장하기"].map((step, i) => (
+              <li key={step} className="border-2 border-ink bg-butter px-2 py-0.5">
+                {i + 1} {step}
+              </li>
+            ))}
+          </ol>
+          <p className="text-sm text-cocoa-soft">포장한 상자는 12/25에 열려요.</p>
         </div>
 
         <div className="flex w-full flex-col gap-3">

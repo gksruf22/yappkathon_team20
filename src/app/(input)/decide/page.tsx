@@ -27,10 +27,23 @@ export default function DecidePage() {
           </>
         }
       >
-        <p className="text-[15px] leading-[1.6] text-cream">
-          이어가는 건 시작 카드로, 보관하는 건 그대로 상자에 들어가요. 내려놓은
-          건 두고 가요.
-        </p>
+        <div className="flex flex-col gap-2 text-[15px] leading-[1.6] text-cream">
+          <p>못 이룬 목표마다, 나에게 줄 용기를 하나 골라요.</p>
+          <ul className="flex flex-col gap-1">
+            <li>
+              <span className="text-butter">이어가기</span> 다시 해볼 용기.
+              내년의 작은 첫걸음이 돼요
+            </li>
+            <li>
+              <span className="text-butter">보관하기</span> 잠시 둘 용기. 그대로
+              상자에 들어가요
+            </li>
+            <li>
+              <span className="text-butter">내려놓기</span> 놓아줄 용기. 눈처럼
+              사라지고 상자에 넣지 않아요
+            </li>
+          </ul>
+        </div>
       </StepHeader>
 
       {items.map((item) => (

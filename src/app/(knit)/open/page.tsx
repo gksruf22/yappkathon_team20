@@ -31,7 +31,7 @@ export default function OpenPage() {
           <br />
           나에게서 선물이 왔어요
         </h1>
-        <PixelSprite sprite={SPRITES.santa} px={3} className="absolute -right-12 -top-6" />
+        <PixelSprite sprite={SPRITES.santa} px={3} className="absolute -left-12 -top-6" />
       </div>
 
       {/* 뚜껑이 위로 열릴 자리 */}

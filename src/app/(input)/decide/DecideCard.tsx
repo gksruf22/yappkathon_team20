@@ -1,7 +1,8 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { BoxIcon, SproutIcon } from "@/components/icons";
+import { getDecideQuestions } from "@/lib/api";
 import { DECISIONS } from "@/lib/constants";
 import { getTemplateFirstSteps } from "@/lib/firstSteps";
 import { useToMyselfStore } from "@/store/useToMyselfStore";
@@ -34,6 +35,8 @@ export function DecideCard({ item }: { item: Item }) {
         ))}
       </div>
 
+      <AskQuestions title={title} />
+
       {decision === "CONTINUE" && <FirstStep item={item} />}
       {decision === "KEEP" && (
         <p className="flex items-center gap-2.5 text-[15px]">
@@ -56,6 +59,42 @@ export function DecideCard({ item }: { item: Item }) {
         </>
       )}
     </section>
+  );
+}
+
+/** 누르면 이 항목 제목으로 AI가 질문 2개를 건넨다. 답은 정하지 않고, 정하는 건 나. */
+function AskQuestions({ title }: { title: string }) {
+  const [state, setState] = useState<"idle" | "loading" | string[]>("idle");
+
+  const ask = async () => {
+    setState("loading");
+    const { questions } = await getDecideQuestions(title);
+    setState(questions);
+  };
+
+  if (Array.isArray(state)) {
+    return (
+      <div className="flex flex-col gap-1.5 border-2 border-dashed border-snow/60 p-3 text-sm text-cream">
+        <p className="text-butter">스스로에게 던져볼 질문 · 정하는 건 나예요</p>
+        {state.map((q) => (
+          <p key={q}>{q}</p>
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col items-start gap-1">
+      <button
+        type="button"
+        onClick={ask}
+        disabled={state === "loading"}
+        className="min-h-11 text-sm text-butter underline underline-offset-4 disabled:no-underline"
+      >
+        {state === "loading" ? "질문 만드는 중" : "고민되면 질문 받아보기"}
+      </button>
+      <span className="text-sm text-cream">누르면 이 항목의 제목이 AI에 전달돼요</span>
+    </div>
   );
 }
 

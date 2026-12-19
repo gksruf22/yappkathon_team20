@@ -29,13 +29,13 @@ export default function EmptyPage() {
         backHref={ROUTES.home}
         title={
           <>
-            올해 아직 끝내지 못한 일,
+            연초에 세운 목표 중
             <br />
-            떠오르는 만큼만 적어요
+            아직 끝내지 못한 걸 적어요
           </>
         }
       >
-        <p className="text-[15px] text-cream">하나도 없어도 괜찮아요.</p>
+        <p className="text-[15px] text-cream">떠오르는 만큼만 적어요. 하나도 없어도 돼요.</p>
       </StepHeader>
 
       <section className="flex flex-col gap-2.5">
