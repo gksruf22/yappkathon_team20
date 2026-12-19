@@ -3,62 +3,55 @@ import type { WrapColor } from "@/types";
 
 interface WrapStyle {
   label: string;
-  body: string;
-  lid: string;
-  ribbon: string;
-  knot: string;
-  cheek: string;
+  /** 포장지 고르는 동그라미 색 */
+  swatch: string;
+  src: string;
+  /** 이미지 원본 비율 */
+  w: number;
+  h: number;
+  /** 뚜껑 아랫단 위치 (0~1). 열리는 연출에서 여기서 위아래로 나눈다 */
+  seam: number;
 }
 
-// tokens.css의 색만 조합한다
 export const WRAP_STYLES: Record<WrapColor, WrapStyle> = {
   evergreen: {
-    label: "에버그린",
-    body: "var(--evergreen)",
-    lid: "var(--evergreen-light)",
-    ribbon: "var(--gold-light)",
-    knot: "var(--gold)",
-    cheek: "var(--strawberry)",
+    label: "올리브 그린",
+    swatch: "#76933a",
+    src: "/img/box-evergreen.webp",
+    w: 660,
+    h: 761,
+    seam: 0.54,
   },
   knit: {
     label: "니트 레드",
-    body: "var(--knit-red)",
-    lid: "var(--knit-red-stitch)",
-    ribbon: "var(--gold-light)",
-    knot: "var(--gold)",
-    cheek: "var(--strawberry)",
+    swatch: "#e03333",
+    src: "/img/box-knit.webp",
+    w: 660,
+    h: 696,
+    seam: 0.52,
   },
   gold: {
-    label: "골드",
-    body: "var(--gold)",
-    lid: "var(--gold-light)",
-    ribbon: "var(--knit-red)",
-    knot: "var(--berry)",
-    cheek: "var(--strawberry)",
+    label: "베이지",
+    swatch: "#f0c88c",
+    src: "/img/box-gold.webp",
+    w: 660,
+    h: 727,
+    seam: 0.545,
   },
   cream: {
     label: "크림",
-    body: "var(--cream)",
-    lid: "var(--snow)",
-    ribbon: "var(--knit-red)",
-    knot: "var(--berry)",
-    cheek: "var(--strawberry)",
-  },
-  strawberry: {
-    label: "딸기우유",
-    body: "var(--strawberry)",
-    lid: "var(--strawberry)",
-    ribbon: "var(--butter)",
-    knot: "var(--gold-light)",
-    cheek: "var(--snow)",
+    swatch: "#f8f0e0",
+    src: "/img/box-cream.webp",
+    w: 660,
+    h: 749,
+    seam: 0.535,
   },
 };
 
-const SNOW = "var(--snow)";
 const WIDTH = 220;
 const HEIGHT = 210;
 
-/** KnitHome.html의 선물 상자. 220×210 기준으로 그리고 scale로 줄인다. */
+/** 크로셰 선물 상자. 220×210 자리에 넣고 scale로 줄인다. */
 export function GiftBox({
   color,
   scale = 1,
@@ -68,19 +61,21 @@ export function GiftBox({
   scale?: number;
   opening?: boolean;
 }) {
-  const { body, lid, ribbon, knot, cheek } = WRAP_STYLES[color];
-  const part = (style: CSSProperties): CSSProperties => ({
-    position: "absolute",
-    ...style,
-  });
-  const bow: CSSProperties = {
-    top: 8,
-    width: 66,
-    height: 58,
-    borderRadius: "50% 50% 50% 50% / 60% 60% 40% 40%",
-    background: ribbon,
-    border: `4px solid ${SNOW}`,
-  };
+  // 저장된 값이 예전 색이어도 깨지지 않게
+  const box = WRAP_STYLES[color] ?? WRAP_STYLES.evergreen;
+  const width = (HEIGHT * box.w) / box.h;
+  const cut = box.seam * 100;
+
+  const piece = (clip: string, className?: string, style?: CSSProperties) => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={box.src}
+      alt=""
+      draggable={false}
+      className={`sticker-img absolute inset-0 size-full ${className ?? ""}`}
+      style={{ clipPath: clip, ...style }}
+    />
+  );
 
   return (
     <div
@@ -93,85 +88,20 @@ export function GiftBox({
         style={{ width: WIDTH, height: HEIGHT, transform: `scale(${scale})` }}
       >
         <div
-          style={part({
-            left: 8,
-            top: 72,
-            width: 204,
-            height: 138,
-            borderRadius: 34,
-            background: body,
-            border: `5px solid ${SNOW}`,
-            boxShadow: "0 6px 0 rgba(0,0,0,.25)",
-          })}
-        />
-        <div
-          className={opening ? "lid-open" : undefined}
-          style={part({
-            left: 0,
-            top: 50,
-            width: 220,
-            height: 46,
-            borderRadius: 24,
-            background: lid,
-            border: `5px solid ${SNOW}`,
-          })}
-        />
-        <div
-          className={opening ? "ribbon-off" : undefined}
-          style={part({
-            left: 93,
-            top: 50,
-            width: 34,
-            height: 160,
-            borderRadius: 12,
-            background: ribbon,
-          })}
-        />
-        <div
-          className={opening ? "bow-left" : undefined}
-          style={part({ ...bow, left: 48, transform: "rotate(-24deg)" })}
-        />
-        <div
-          className={opening ? "bow-right" : undefined}
-          style={part({ ...bow, left: 106, transform: "rotate(24deg)" })}
-        />
-        <div
-          className={opening ? "ribbon-off" : undefined}
-          style={part({
-            left: 94,
-            top: 32,
-            width: 32,
-            height: 28,
-            borderRadius: 999,
-            background: knot,
-            border: `4px solid ${SNOW}`,
-          })}
-        />
-        {[36, 164].map((left) => (
-          <span
-            key={left}
-            style={part({
-              left,
-              top: 148,
-              width: 20,
-              height: 12,
-              borderRadius: 999,
-              background: cheek,
-              opacity: 0.9,
-            })}
-          />
-        ))}
-        <span
-          style={part({
-            left: 30,
-            top: 104,
-            width: 10,
-            height: 10,
-            borderRadius: 999,
-            background: SNOW,
-            opacity: 0.5,
-          })}
-        />
+          className="absolute top-0"
+          style={{ left: (WIDTH - width) / 2, width, height: HEIGHT }}
+        >
+          {opening ? (
+            <>
+              {piece(`inset(${cut}% 0 0 0)`)}
+              {piece(`inset(0 0 ${100 - cut}% 0)`, "lid-open", {
+                transformOrigin: `20% ${cut}%`,
+              })}
+            </>
+          ) : (
+            piece("none")
+          )}
+        </div>
       </div>
     </div>
   );

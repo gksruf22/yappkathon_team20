@@ -28,9 +28,9 @@ export default function TreePage() {
         트리 아래에 두었어요
       </h1>
 
-      <div className="relative mt-5 h-[370px] w-[300px]">
+      <div className="relative mt-5 h-[370px] w-[340px]">
         <Tree />
-        <div className="bob absolute bottom-0 left-[62px]">
+        <div className="bob absolute bottom-0 left-[82px]">
           <GiftBox color={wrapColor} scale={0.8} />
         </div>
       </div>
@@ -67,39 +67,26 @@ export default function TreePage() {
   );
 }
 
-const ORNAMENTS = [
-  { left: 120, top: 58, color: "bg-strawberry" },
-  { left: 176, top: 104, color: "bg-butter" },
-  { left: 88, top: 176,color: "bg-gold-light" },
-  { left: 204, top: 168, color: "bg-strawberry" },
-];
-
 function Tree() {
   return (
     <div aria-hidden="true">
-      <div className="absolute left-[138px] top-[200px] h-10 w-6 rounded-lg bg-gold-dark" />
-      <div className="sticker absolute left-[42px] top-[120px] h-[100px] w-[216px] rounded-full bg-evergreen" />
-      <div className="sticker absolute left-[70px] top-[70px] h-[88px] w-[160px] rounded-full bg-evergreen" />
-      <div className="sticker absolute left-[98px] top-[26px] h-[74px] w-[104px] rounded-full bg-evergreen-light" />
-      <svg
-        width="44"
-        height="44"
-        viewBox="0 0 24 24"
-        fill="var(--butter)"
-        stroke="var(--snow)"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-        className="absolute left-[128px] top-0"
-      >
-        <path d="M12 2.8l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z" />
-      </svg>
-      {ORNAMENTS.map(({ left, top, color }) => (
-        <span
-          key={left}
-          className={`absolute size-3 rounded-full ${color}`}
-          style={{ left, top }}
-        />
-      ))}
+      {/* eslint-disable @next/next/no-img-element */}
+      <img
+        src="/img/tree.webp"
+        alt=""
+        className="sticker-img absolute left-1/2 top-0 h-[370px] -translate-x-1/2"
+      />
+      <img
+        src="/img/reindeer.webp"
+        alt=""
+        className="sticker-img absolute bottom-1 left-0 w-[74px] -rotate-6"
+      />
+      <img
+        src="/img/gingerbread.webp"
+        alt=""
+        className="sticker-img absolute bottom-1 right-0 w-[72px] rotate-6"
+      />
+      {/* eslint-enable @next/next/no-img-element */}
     </div>
   );
 }

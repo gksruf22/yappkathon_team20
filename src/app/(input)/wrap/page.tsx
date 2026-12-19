@@ -60,7 +60,7 @@ export default function WrapPage() {
               onClick={() => updateWrapping({ wrapColor: color })}
               className="sticker size-12 rounded-full"
               style={{
-                background: WRAP_STYLES[color].body,
+                background: WRAP_STYLES[color].swatch,
                 boxShadow:
                   wrapColor === color ? "0 0 0 3px var(--cocoa)" : undefined,
               }}

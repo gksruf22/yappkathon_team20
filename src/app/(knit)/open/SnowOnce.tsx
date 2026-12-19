@@ -33,13 +33,15 @@ export function SnowOnce() {
             className="pointer-events-none fixed inset-0 overflow-hidden"
           >
             {Array.from({ length: FLAKE_COUNT }, (_, i) => (
-              <span
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
                 key={i}
+                src="/img/snowflake.webp"
+                alt=""
                 className="snow-once"
                 style={{
                   left: `${(i * 37) % 100}%`,
-                  width: 6 + (i % 4) * 3,
-                  height: 6 + (i % 4) * 3,
+                  width: 14 + (i % 4) * 5,
                   animationDuration: `${2.6 + (i % 5) * 0.5}s`,
                   animationDelay: `${(i % 7) * 0.18}s`,
                 }}

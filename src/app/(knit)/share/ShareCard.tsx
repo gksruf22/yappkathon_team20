@@ -7,10 +7,10 @@ import { getFirstSentence } from "@/lib/letter";
 import { useToMyselfStore } from "@/store/useToMyselfStore";
 
 const FLAKES = [
-  { left: 34, top: 120, size: 10 },
-  { left: 300, top: 84, size: 14 },
-  { left: 318, top: 236, size: 9 },
-  { left: 22, top: 250, size: 12 },
+  { left: 30, top: 118, size: 26 },
+  { left: 292, top: 78, size: 34 },
+  { left: 312, top: 236, size: 22 },
+  { left: 18, top: 250, size: 30 },
 ];
 
 /** PNG로 저장되는 360×640 카드. 끝내지 못한 일의 목록은 절대 넣지 않는다. */
@@ -26,10 +26,13 @@ export function ShareCard({ ref }: { ref: Ref<HTMLDivElement> }) {
     >
       <div aria-hidden="true">
         {FLAKES.map(({ left, top, size }) => (
-          <span
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
             key={left}
-            className="absolute rounded-full bg-snow"
-            style={{ left, top, width: size, height: size }}
+            src="/img/snowflake.webp"
+            alt=""
+            className="absolute"
+            style={{ left, top, width: size }}
           />
         ))}
       </div>

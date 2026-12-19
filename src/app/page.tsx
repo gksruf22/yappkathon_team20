@@ -56,32 +56,31 @@ export default function HomePage() {
 }
 
 function Decorations() {
-  const ball = "sticker absolute rounded-full [--sticker-border:3px]";
+  const base = "absolute";
   return (
     <div aria-hidden="true">
-      <span className={`${ball} right-[54px] top-[60px] size-9 bg-butter`} />
-      <span className={`${ball} left-[26px] top-[300px] size-8 bg-berry`} />
-      <span className={`${ball} left-[46px] top-[286px] size-6 bg-berry`} />
-      <span
-        className={`${ball} right-8 top-[350px] h-[34px] w-10 rotate-12`}
-        style={{
-          borderRadius: 12,
-          background:
-            "linear-gradient(90deg, transparent 40%, var(--gold-light) 40% 60%, transparent 60%), var(--evergreen)",
-        }}
+      {/* eslint-disable @next/next/no-img-element */}
+      <img
+        src="/img/snowflake.webp"
+        alt=""
+        className={`${base} right-[26px] top-[104px] w-10`}
       />
-      <svg
-        width="34"
-        height="34"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="var(--snow)"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        className="absolute left-10 top-[200px]"
-      >
-        <path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9" />
-      </svg>
+      <img
+        src="/img/reindeer.webp"
+        alt=""
+        className={`${base} sticker-img left-2 top-[210px] w-[72px] -rotate-6`}
+      />
+      <img
+        src="/img/stocking.webp"
+        alt=""
+        className={`${base} sticker-img left-[14px] top-[320px] w-[52px] rotate-6`}
+      />
+      <img
+        src="/img/gingerbread.webp"
+        alt=""
+        className={`${base} sticker-img right-2 top-[352px] w-[64px] rotate-6`}
+      />
+      {/* eslint-enable @next/next/no-img-element */}
     </div>
   );
 }

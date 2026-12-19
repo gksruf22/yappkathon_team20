@@ -14,8 +14,7 @@ export type WrapColor =
   | "evergreen"
   | "knit"
   | "gold"
-  | "cream"
-  | "strawberry";
+  | "cream";
 
 export interface Box {
   items: Item[];

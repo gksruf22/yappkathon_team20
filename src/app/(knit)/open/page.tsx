@@ -32,11 +32,20 @@ export default function OpenPage() {
 
   return (
     <main className="flex flex-1 flex-col items-center gap-6 px-[22px] pb-9 pt-11">
-      <h1 className="tag text-center font-title text-[24px] leading-[1.35]">
-        메리 크리스마스!
-        <br />
-        나에게서 선물이 왔어요
-      </h1>
+      <div className="relative">
+        <h1 className="tag text-center font-title text-[24px] leading-[1.35]">
+          메리 크리스마스!
+          <br />
+          나에게서 선물이 왔어요
+        </h1>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/img/santa.webp"
+          alt=""
+          aria-hidden="true"
+          className="sticker-img absolute -right-12 -top-5 w-[58px] rotate-12"
+        />
+      </div>
 
       {/* 뚜껑이 위로 열릴 자리 */}
       <div className="mt-10">
