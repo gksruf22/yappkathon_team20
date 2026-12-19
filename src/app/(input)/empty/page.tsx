@@ -12,11 +12,13 @@ export default function EmptyPage() {
   const addItem = useToMyselfStore((state) => state.addItem);
   const removeItem = useToMyselfStore((state) => state.removeItem);
   const [draft, setDraft] = useState("");
+  const isDuplicate = items.some((item) => item.title === draft.trim());
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
     const title = draft.trim();
-    if (!title) return;
+    // 같은 항목은 스토어가 무시하므로, 입력을 지우지 않고 알려준다
+    if (!title || isDuplicate) return;
     addItem(title);
     setDraft("");
   };
@@ -49,9 +51,7 @@ export default function EmptyPage() {
                 type="button"
                 aria-pressed={Boolean(added)}
                 onClick={() => (added ? removeItem(added.id) : addItem(title))}
-                className={`min-h-11 rounded-full border-2 px-4 text-[15px] ${
-                  added ? "border-ink bg-butter" : "border-ink bg-paper"
-                }`}
+                className="choice"
               >
                 {title}
                 {added && " ✓"}
@@ -72,38 +72,42 @@ export default function EmptyPage() {
             onChange={(event) => setDraft(event.target.value)}
             maxLength={30}
             placeholder="예: 블로그 꾸준히 쓰기"
-            className="h-[52px] min-w-0 flex-1 rounded-[18px] border-2 border-ink bg-paper px-4 placeholder:text-cocoa-soft"
+            className="field flex-1"
           />
           <button
             type="submit"
             aria-label="추가하기"
-            className="flex size-[52px] shrink-0 items-center justify-center rounded-[18px] bg-butter"
+            disabled={!draft.trim() || isDuplicate}
+            className="btn-icon size-[52px] bg-butter disabled:bg-cream disabled:text-cocoa-soft"
           >
             <PlusIcon />
           </button>
         </div>
+        {isDuplicate && (
+          <p role="status" className="text-sm text-butter">
+            이미 적은 항목이에요
+          </p>
+        )}
       </form>
 
       {items.length > 0 && (
         <section className="flex flex-col gap-2.5">
           <div className="flex items-center justify-between">
             <h2 className="font-title text-lg">아직 끝내지 못한 일</h2>
-            <span className="rounded-full bg-cream px-2.5 py-0.5 font-title text-[15px] text-berry">
-              {items.length}
-            </span>
+            <span className="chip px-2.5 py-0.5">{items.length}</span>
           </div>
           <ul className="flex flex-col gap-2.5">
             {items.map((item) => (
               <li
                 key={item.id}
-                className="flex min-h-12 items-center justify-between border-b border-snow/30 pr-1"
+                className="flex min-h-12 items-center justify-between gap-2 border-b-2 border-dashed border-snow/30"
               >
                 {item.title}
                 <button
                   type="button"
                   aria-label={`${item.title} 지우기`}
                   onClick={() => removeItem(item.id)}
-                  className="flex size-11 shrink-0 items-center justify-center text-cream"
+                  className="flex size-11 shrink-0 items-center justify-center text-cream hover:text-butter"
                 >
                   <CloseIcon />
                 </button>
@@ -113,16 +117,13 @@ export default function EmptyPage() {
         </section>
       )}
 
-      <div className="mt-auto flex flex-col gap-3">
+      <div className="cta-dock mt-auto">
         {items.length > 0 ? (
           <Link href={ROUTES.decide} className="btn-primary">
             하나씩 정하러 가기
           </Link>
         ) : (
-          <Link
-            href={ROUTES.wrap}
-            className="btn-secondary flex items-center justify-center"
-          >
+          <Link href={ROUTES.wrap} className="btn-secondary">
             없어요, 바로 포장할래요
           </Link>
         )}

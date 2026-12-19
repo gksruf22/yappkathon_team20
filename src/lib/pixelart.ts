@@ -24,6 +24,8 @@ const BROWN_DARK = "#6b3f26";
 const CREAM = "#f4dcb8";
 const PEACH = "#ffd2b0";
 const PINK = "#ff8fa3";
+const ORANGE = "#f08a24";
+const SHADE = "#d8c4b8";
 
 const grid = (w: number, h: number): Grid =>
   Array.from({ length: h }, () => Array<string | null>(w).fill(null));
@@ -263,6 +265,48 @@ export function stocking(): Sprite {
   rect(g, 2, 3, 8, 1, "#d8c4b8");
   rect(g, 8, 0, 2, 1, RED);
   for (const [x, y] of [[5, 5], [5, 6], [5, 7], [4, 6], [6, 6]]) dot(g, x, y, WHITE);
+  return toSprite(outline(g));
+}
+
+// ---------- 눈사람 ----------
+export function snowman(): Sprite {
+  const g = grid(18, 24);
+  ellipse(g, 9, 17.5, 6.5, 6, WHITE); // 몸
+  ellipse(g, 9, 8.5, 4.5, 4.2, WHITE); // 머리
+  // 나뭇가지 팔
+  for (const [x, y] of [[0, 12], [1, 13], [2, 14], [3, 15]]) {
+    dot(g, x, y, BROWN_DARK);
+    dot(g, 17 - x, y, BROWN_DARK);
+  }
+  // 털모자와 방울
+  rect(g, 5, 3, 8, 3, RED);
+  rect(g, 4, 5, 10, 1, RED_DARK);
+  rect(g, 8, 1, 2, 2, WHITE);
+  // 얼굴
+  dot(g, 7, 8, INK);
+  dot(g, 11, 8, INK);
+  rect(g, 9, 9, 3, 1, ORANGE);
+  dot(g, 6, 10, PINK);
+  dot(g, 12, 10, PINK);
+  // 목도리
+  rect(g, 5, 12, 9, 2, GREEN);
+  rect(g, 11, 13, 2, 4, GREEN_DARK);
+  // 단추
+  dot(g, 9, 16, INK);
+  dot(g, 9, 19, INK);
+  // 오른쪽 가장자리 그늘
+  for (const row of g) {
+    const last = row.lastIndexOf(WHITE);
+    if (last > 9) row[last] = SHADE;
+  }
+  return toSprite(outline(g));
+}
+
+// ---------- 초승달 ----------
+export function moon(): Sprite {
+  const g = grid(12, 12);
+  ellipse(g, 6, 6, 6, 6, "#fff1c4");
+  ellipse(g, 8.6, 4.4, 5, 5, null);
   return toSprite(outline(g));
 }
 

@@ -2,18 +2,24 @@
 
 import { useState, type CSSProperties } from "react";
 import { BoxIcon, SproutIcon } from "@/components/icons";
+import { LoadingDots } from "@/components/LoadingDots";
 import { getDecideQuestions } from "@/lib/api";
 import { DECISIONS } from "@/lib/constants";
 import { getTemplateFirstSteps } from "@/lib/firstSteps";
 import { useToMyselfStore } from "@/store/useToMyselfStore";
 import type { Item } from "@/types";
 
+export const decideCardId = (id: string) => `decide-${id}`;
+
 export function DecideCard({ item }: { item: Item }) {
   const updateItem = useToMyselfStore((state) => state.updateItem);
   const { id, title, decision } = item;
 
   return (
-    <section className="relative flex flex-col gap-3 border-b border-snow/30 pb-6">
+    <section
+      id={decideCardId(id)}
+      className="relative flex scroll-mb-28 flex-col gap-3 border-b-2 border-dashed border-snow/30 pb-6"
+    >
       <h2
         className={`w-fit font-title text-[19px] ${decision === "LET_GO" ? "melt" : ""}`}
       >
@@ -27,15 +33,14 @@ export function DecideCard({ item }: { item: Item }) {
             type="button"
             aria-pressed={decision === value}
             onClick={() => updateItem(id, { decision: value })}
-            className={`pill flex-1 ${decision === value ? pill : "pill-off"}`}
-            style={{ height: 44, padding: 0 }}
+            className={`pill flex-1 px-0 ${decision === value ? pill : "pill-off"}`}
           >
             {label}
           </button>
         ))}
       </div>
 
-      <AskQuestions title={title} />
+      <AskQuestions title={title} decided={Boolean(decision)} />
 
       {decision === "CONTINUE" && <FirstStep item={item} />}
       {decision === "KEEP" && (
@@ -43,7 +48,7 @@ export function DecideCard({ item }: { item: Item }) {
           <span className="relative text-gold-light">
             <span
               aria-hidden="true"
-              className="drop-in absolute left-1 top-0 size-2.5 rounded-sm bg-gold"
+              className="drop-in absolute left-1 top-0 size-2.5 bg-gold"
             />
             <BoxIcon />
           </span>
@@ -62,8 +67,11 @@ export function DecideCard({ item }: { item: Item }) {
   );
 }
 
-/** 누르면 이 항목 제목으로 AI가 질문 2개를 건넨다. 답은 정하지 않고, 정하는 건 나. */
-function AskQuestions({ title }: { title: string }) {
+/**
+ * 누르면 이 항목 제목으로 AI가 질문 2개를 건넨다. 답은 정하지 않고, 정하는 건 나.
+ * 이미 정한 항목에는 버튼을 숨긴다(받아둔 질문은 그대로 둔다).
+ */
+function AskQuestions({ title, decided }: { title: string; decided: boolean }) {
   const [state, setState] = useState<"idle" | "loading" | string[]>("idle");
 
   const ask = async () => {
@@ -83,17 +91,26 @@ function AskQuestions({ title }: { title: string }) {
     );
   }
 
+  if (decided && state === "idle") return null;
+
   return (
-    <div className="flex flex-col items-start gap-1">
+    <div className="flex flex-wrap items-center gap-x-2">
       <button
         type="button"
         onClick={ask}
         disabled={state === "loading"}
-        className="min-h-11 text-sm text-butter underline underline-offset-4 disabled:no-underline"
+        className="min-h-11 text-sm text-butter underline underline-offset-4 hover:text-snow disabled:no-underline"
       >
-        {state === "loading" ? "질문 만드는 중" : "고민되면 질문 받아보기"}
+        {state === "loading" ? (
+          <>
+            질문 만드는 중
+            <LoadingDots />
+          </>
+        ) : (
+          "고민되면 질문 받아보기"
+        )}
       </button>
-      <span className="text-sm text-cream">누르면 이 항목의 제목이 AI에 전달돼요</span>
+      <span className="text-[13px] text-cream/80">항목 제목이 AI에 전달돼요</span>
     </div>
   );
 }
@@ -122,9 +139,7 @@ function FirstStep({ item }: { item: Item }) {
             type="button"
             aria-pressed={selected}
             onClick={() => setFirstStep(step)}
-            className={`min-h-11 rounded-[14px] border-2 border-ink px-3.5 text-left text-[15px] ${
-              selected ? "bg-butter" : "bg-paper"
-            }`}
+            className="choice"
           >
             {step}
             {selected && " ✓"}
@@ -137,7 +152,7 @@ function FirstStep({ item }: { item: Item }) {
         onChange={(event) => setFirstStep(event.target.value)}
         maxLength={30}
         placeholder="직접 적어도 돼요"
-        className="h-12 rounded-[14px] border-2 border-ink bg-paper px-3.5 placeholder:text-cocoa-soft"
+        className="field h-12"
       />
     </div>
   );
@@ -152,7 +167,7 @@ function MeltingSnow() {
       {[0, 18, 36, 54, 72, 90].map((left, index) => (
         <span
           key={left}
-          className="scatter absolute size-2 rounded-full border border-cream-stitch bg-snow"
+          className="scatter absolute size-2 border border-cream-stitch bg-snow"
           style={
             {
               left,

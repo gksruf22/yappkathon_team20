@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { LoadingDots } from "@/components/LoadingDots";
 import { getYearReport } from "@/lib/api";
 import type { Item } from "@/types";
 
@@ -30,7 +31,7 @@ export function YearReport({
   };
 
   return (
-    <section className="flex flex-col gap-3 rounded-[28px] bg-snow px-5 py-6 shadow-[var(--drop)]">
+    <section className="panel flex flex-col gap-3">
       <h2 className="font-title text-[19px]">한 단락으로 읽는 나의 올해</h2>
       {report ? (
         <p role="status" className="leading-[1.7]">
@@ -52,9 +53,16 @@ export function YearReport({
             type="button"
             onClick={loadReport}
             disabled={!agreed || status === "loading"}
-            className="btn-secondary disabled:opacity-50"
+            className="btn-secondary"
           >
-            {status === "loading" ? "정리하는 중" : "읽어보기"}
+            {status === "loading" ? (
+              <>
+                정리하는 중
+                <LoadingDots />
+              </>
+            ) : (
+              "읽어보기"
+            )}
           </button>
           {status === "error" && (
             <p role="status" className="text-sm text-berry">

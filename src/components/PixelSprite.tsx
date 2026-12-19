@@ -1,9 +1,11 @@
 import type { CSSProperties } from "react";
 import {
   gingerbread,
+  moon,
   reindeer,
   santa,
   snowflake,
+  snowman,
   stocking,
   tree,
   type Cell,
@@ -18,6 +20,8 @@ export const SPRITES = {
   gingerbread: gingerbread(),
   stocking: stocking(),
   snowflake: snowflake(),
+  snowman: snowman(),
+  moon: moon(),
 };
 
 /** 같은 줄에서 이어진 같은 색 칸은 사각형 하나로 합친다 */

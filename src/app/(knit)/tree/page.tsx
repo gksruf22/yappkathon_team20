@@ -6,6 +6,7 @@ import { Dday } from "@/components/Dday";
 import { GiftBox } from "@/components/GiftBox";
 import { LockIcon } from "@/components/icons";
 import { PixelSprite, SPRITES } from "@/components/PixelSprite";
+import { ScaleToFit } from "@/components/ScaleToFit";
 import { SkipToChristmas } from "@/components/SkipToChristmas";
 import { ROUTES } from "@/lib/constants";
 import { getToday } from "@/lib/date";
@@ -29,17 +30,17 @@ export default function TreePage() {
         트리 아래에 두었어요
       </h1>
 
-      <div className="relative mt-5 h-[370px] w-[340px]">
+      <ScaleToFit width={340} height={370} className="mt-5">
         <Tree />
         <div className="bob absolute bottom-0 left-[102px]">
           <GiftBox color={wrapColor} scale={0.62} />
         </div>
-      </div>
+      </ScaleToFit>
 
-      <div className="relative mt-6 flex items-center gap-2 border-[3px] border-ink bg-snow px-[18px] py-3 shadow-[var(--drop)]">
+      <div className="panel mt-6 flex items-center gap-2 px-[18px] py-3">
         <LockIcon />
         <span className="text-[15px]">상자 안은 비밀이에요</span>
-        <span className="rounded-full bg-butter px-3 py-1 font-title text-berry">
+        <span className="border-2 border-ink bg-butter px-2.5 py-0.5 font-title text-berry">
           <Dday />
         </span>
       </div>
@@ -53,12 +54,8 @@ export default function TreePage() {
           </Link>
         ) : (
           <>
-            <button
-              type="button"
-              disabled
-              className="h-14 rounded-full bg-cream font-title text-lg text-cocoa-soft"
-            >
-              12월 25일에 열 수 있어요
+            <button type="button" disabled className="btn-primary">
+              12월 25일에 열려요
             </button>
             <SkipToChristmas />
           </>
