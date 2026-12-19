@@ -37,7 +37,7 @@ export default function HomePage() {
           <span className="font-title text-sm text-berry">
             TO. 나 / FROM. 나
           </span>
-          <p className="font-title text-[22px] leading-[1.35]">
+          <p className="whitespace-nowrap font-title text-[22px] leading-[1.35]">
             이번 크리스마스 선물은
             <br />
             나한테 줘볼까요?

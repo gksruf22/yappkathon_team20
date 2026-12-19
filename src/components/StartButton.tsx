@@ -24,7 +24,7 @@ export function StartButton() {
   if (packedAt && !demoUnlocked) {
     return (
       <Link href={ROUTES.tree} className="btn-primary">
-        내 상자 보러 가기
+        내 상자 보러 가기
       </Link>
     );
   }
@@ -62,9 +62,9 @@ export function StartButton() {
             로그인하고 시작해요
           </h2>
           <p className="text-sm leading-[1.6] text-cocoa-soft">
-            내 상자와 트리가 저장돼요.
+            내 상자와 트리가 저장돼요.
             <br />
-            이름과 이메일은 다른 사람에게 보이지 않아요.
+            이름과 이메일은 다른 사람에게 보이지 않아요.
           </p>
           <GoogleButton next={ROUTES.empty} />
           <button type="button" onClick={() => setAskLogin(false)} className="min-h-11 text-sm underline underline-offset-4">

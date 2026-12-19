@@ -21,7 +21,7 @@ export function createSeed(today: string): Box {
     wrapColor: "evergreen",
     story: "",
     letter:
-      "올해 다 못 끝냈어. 그래도 여기까지 왔네.\n오늘은 일 얘기 말고 따뜻한 거 먹자.",
+      "올해 다 못 끝냈어. 그래도 여기까지 왔네.\n오늘은 일 얘기 말고 따뜻한 거 먹자.",
     packedAt: today,
   };
 }
@@ -30,7 +30,7 @@ export function createSeed(today: string): Box {
 export const createSeedGifts = (): ReceivedGift[] =>
   [
     ["knit", "연말엔 다들 한두 개쯤 남겨 둬요"],
-    ["gold", "놓은 목표도 한 해의 일부예요"],
+    ["gold", "놓은 목표도 한 해의 일부예요"],
     ["cream", "내년 일은 내년의 내가 이어서 해요"],
   ].map(([wrapColor, line], i) => ({
     id: `seed-gift-${i}`,

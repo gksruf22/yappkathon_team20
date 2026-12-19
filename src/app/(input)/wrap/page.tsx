@@ -102,7 +102,7 @@ export default function WrapPage() {
 
       <section className="flex flex-col gap-2.5">
         <label htmlFor="story" className="font-title text-lg">
-          다른 사람에게 보여 줄 내 이야기 (선택)
+          다른 사람에게 보여 줄 내 이야기 (선택)
         </label>
         <textarea
           id="story"
@@ -114,7 +114,7 @@ export default function WrapPage() {
           className="resize-none border-2 border-ink bg-oatmeal p-3.5 leading-[1.7] placeholder:text-cocoa-soft"
         />
         <span className="text-sm text-cream">
-          적으면 다른 사람이 읽고 응원을 보내요. 이름은 보이지 않고, 목표 목록은 공개되지 않아요. 비워
+          적으면 다른 사람이 읽고 응원을 보내요. 이름은 보이지 않고, 목표 목록은 공개되지 않아요. 비워
           두면 아무것도 공개되지 않아요
         </span>
         {storyBlocked && (

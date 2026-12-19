@@ -25,12 +25,12 @@ export default function LoginPage() {
     <KnitScreen>
       <main id="main" className="flex flex-1 flex-col items-center gap-6 px-[22px] pb-9 pt-16">
         <h1 className="tag text-center font-title text-[22px] leading-[1.4]">
-          내 트리를 만들어요
+          내 트리를 만들어요
         </h1>
         <p className="text-center leading-[1.7] text-cream">
           로그인하면 상자와 트리가 저장돼요.
           <br />
-          이름과 이메일은 다른 사람에게 보이지 않아요.
+          이름과 이메일은 다른 사람에게 보이지 않아요.
         </p>
 
         {supabase ? (

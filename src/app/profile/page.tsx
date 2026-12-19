@@ -61,7 +61,7 @@ export default function ProfilePage() {
     <KnitScreen>
       <main id="main" className="flex flex-1 flex-col items-center gap-5 px-[22px] pb-[30px] pt-11">
         <Link href={ROUTES.home} className="chip">
-          내 트리로
+          내 트리로
         </Link>
         <h1 className="tag text-center font-title text-[22px]">내 프로필</h1>
 
@@ -75,7 +75,7 @@ export default function ProfilePage() {
         ) : (
           <div className="flex w-full flex-col gap-4">
             <label className="flex flex-col gap-1 text-sm text-cream">
-              별명 (다른 사람에게 보이는 이름이에요)
+              별명 (다른 사람에게 보이는 이름이에요)
               <input
                 value={nickname}
                 maxLength={16}
@@ -91,7 +91,7 @@ export default function ProfilePage() {
 
             {packed && (
               <label className="flex flex-col gap-1 text-sm text-cream">
-                다른 사람에게 보여 줄 내 이야기 (비우면 공개되지 않아요)
+                다른 사람에게 보여 줄 내 이야기 (비우면 공개되지 않아요)
                 <textarea
                   value={storyValue}
                   rows={3}

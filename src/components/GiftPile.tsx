@@ -14,10 +14,10 @@ const BOXES = Object.fromEntries(
   (Object.keys(BOX_PALETTES) as WrapColor[]).map((c) => [c, box(BOX_PALETTES[c])]),
 ) as Record<WrapColor, ReturnType<typeof box>>;
 
-const ROW = 4; // 한 줄에 놓는 상자 수
+const ROW = 4; // 한 줄에 놓는 상자 수
 const MAX_SHOWN = 11;
 
-/** 트리 아래에 쌓인 상자: 내 상자 하나와 받은 선물들. 받은 선물은 눌러서 연다. */
+/** 트리 아래에 쌓인 상자: 내 상자 하나와 받은 선물들. 받은 선물은 눌러서 연다. */
 export function GiftPile({ myColor, canOpen }: { myColor: WrapColor; canOpen: boolean }) {
   const gifts = useToMyselfStore((s) => s.gifts);
   const markOpened = useToMyselfStore((s) => s.markGiftOpened);
@@ -29,7 +29,7 @@ export function GiftPile({ myColor, canOpen }: { myColor: WrapColor; canOpen: bo
 
   const shown = gifts.slice(0, MAX_SHOWN);
   const hidden = gifts.length - shown.length;
-  // 아래 줄부터 채운다: 내 상자가 맨 아래 왼쪽
+  // 아래 줄부터 채운다: 내 상자가 맨 아래 왼쪽
   const cells: ({ mine: true } | ReceivedGift)[] = [{ mine: true }, ...shown];
   const rows: (typeof cells)[] = [];
   for (let i = 0; i < cells.length; i += ROW) rows.push(cells.slice(i, i + ROW));
@@ -57,7 +57,7 @@ export function GiftPile({ myColor, canOpen }: { myColor: WrapColor; canOpen: bo
                 <button
                   key="mine"
                   type="button"
-                  aria-label="내 상자 열어보기"
+                  aria-label="내 상자 열어보기"
                   onClick={() =>
                     canOpen ? router.push(ROUTES.open) : setHint("12월 25일에 열 수 있어요")
                   }
@@ -81,7 +81,7 @@ export function GiftPile({ myColor, canOpen }: { myColor: WrapColor; canOpen: bo
         ))}
       </div>
       <p className="text-sm text-cream" aria-live="polite">
-        {hint || `내 상자 1개와 받은 선물 ${gifts.length}개${hidden > 0 ? ` (${hidden}개는 위에 가려졌어요)` : ""}`}
+        {hint || `내 상자 1개와 받은 선물 ${gifts.length}개${hidden > 0 ? ` (${hidden}개는 위에 가려졌어요)` : ""}`}
       </p>
 
       {current && (

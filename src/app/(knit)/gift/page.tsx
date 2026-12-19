@@ -57,10 +57,10 @@ export default function GiftPage() {
   return (
     <main id="main" className="flex flex-1 flex-col items-center gap-5 px-[22px] pb-[30px] pt-11">
       <Link href={ROUTES.tree} className="chip">
-        내 트리로
+        내 트리로
       </Link>
       <h1 className="tag text-center font-title text-[22px] leading-[1.4]">
-        다른 사람의 트리에
+        다른 사람의 트리에
         <br />
         선물을 놓아요
       </h1>
@@ -80,7 +80,7 @@ export default function GiftPage() {
         <p className="tag text-center text-sm">로그인이 설정되지 않아 이 기능을 쓸 수 없어요</p>
       ) : user === undefined ? null : user === null ? (
         <div className="flex w-full flex-col items-center gap-3">
-          <p className="text-center text-cream">로그인하면 다른 사람의 트리를 볼 수 있어요</p>
+          <p className="text-center text-cream">로그인하면 다른 사람의 트리를 볼 수 있어요</p>
           <GoogleButton next={ROUTES.gift} />
         </div>
       ) : trees === undefined ? (
@@ -91,7 +91,7 @@ export default function GiftPage() {
         <p className="tag text-center text-sm leading-[1.6]">
           지금은 선물을 놓을 트리가 없어요.
           <br />
-          다른 사람이 상자를 포장하면 여기에 나타나요
+          다른 사람이 상자를 포장하면 여기에 나타나요
         </p>
       ) : (
         <ul className="flex w-full flex-col gap-3">

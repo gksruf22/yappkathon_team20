@@ -15,7 +15,7 @@ const SLIDES: { title: string; body: ReactNode }[] = [
           덮어 두게 돼요.
         </p>
         <p>
-          크리스마스엔 다들 선물을 주고받아요. 혼자 있으면 나만 빈손인 것 같고, 못 끝낸
+          크리스마스엔 다들 선물을 주고받아요. 혼자 있으면 나만 빈손인 것 같고, 못 끝낸
           일만 눈에 들어와요.
         </p>
       </>
@@ -25,7 +25,7 @@ const SLIDES: { title: string; body: ReactNode }[] = [
     title: "그래서 나한테 선물을 줘요",
     body: (
       <p>
-        이 선물은 물건이 아니라 용기예요. 이어갈 용기, 내려놓을 용기요. 못 끝낸 목표는
+        이 선물은 물건이 아니라 용기예요. 이어갈 용기, 내려놓을 용기요. 못 끝낸 목표는
         끝난 게 아니라 다음으로 넘어가는 거예요.
       </p>
     ),
@@ -35,9 +35,9 @@ const SLIDES: { title: string; body: ReactNode }[] = [
     body: (
       <ol className="flex flex-col gap-2">
         <li>
-          <b className="font-title">1. 못 끝낸 목표 적기</b>
+          <b className="font-title">1. 못 끝낸 목표 적기</b>
           <br />
-          <span className="text-cocoa-soft">아직 끝내지 못한 것만 적어요.</span>
+          <span className="text-cocoa-soft">아직 끝내지 못한 것만 적어요.</span>
         </li>
         <li>
           <b className="font-title">2. 하나씩 정하기</b>
@@ -57,11 +57,11 @@ const SLIDES: { title: string; body: ReactNode }[] = [
     body: (
       <>
         <p>
-          구글로 로그인하면 내 트리가 생겨요. 다른 사람이 적어 둔 이야기를 읽고 익명으로
-          선물을 놓을 수 있고, 내 트리 아래에도 선물이 쌓여요.
+          구글로 로그인하면 내 트리가 생겨요. 다른 사람이 적어 둔 이야기를 읽고 익명으로
+          선물을 놓을 수 있고, 내 트리 아래에도 선물이 쌓여요.
         </p>
         <p className="text-sm text-cocoa-soft">
-          목표 목록은 공개되지 않아요. 직접 쓴 한 줄만 보여요.
+          목표 목록은 공개되지 않아요. 직접 쓴 한 줄만 보여요.
         </p>
       </>
     ),

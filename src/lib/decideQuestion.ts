@@ -3,7 +3,7 @@ import { FORBIDDEN } from '@/lib/letterHint'
 
 export const FALLBACK_QUESTIONS: [string, string] = [
   '이 일, 지금도 내가 하고 싶은 건가요?',
-  '이어간다면, 이번 주에 할 수 있는 가장 작은 일은 뭘까요?',
+  '이어간다면, 이번 주에 할 수 있는 가장 작은 일은 뭘까요?',
 ]
 
 export type DecideQuestionRes = { questions: [string, string]; fallback: boolean }

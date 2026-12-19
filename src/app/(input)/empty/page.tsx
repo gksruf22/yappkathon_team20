@@ -32,7 +32,7 @@ export default function EmptyPage() {
           <>
             연초에 세운 목표 중
             <br />
-            아직 끝내지 못한 걸 적어요
+            아직 끝내지 못한 걸 적어요
           </>
         }
       >
@@ -92,7 +92,7 @@ export default function EmptyPage() {
       {items.length > 0 && (
         <section className="flex flex-col gap-2.5">
           <div className="flex items-center justify-between">
-            <h2 className="font-title text-lg">아직 끝내지 못한 일</h2>
+            <h2 className="font-title text-lg">아직 끝내지 못한 일</h2>
             <span className="chip px-2.5 py-0.5">{items.length}</span>
           </div>
           <ul className="flex flex-col gap-2.5">
