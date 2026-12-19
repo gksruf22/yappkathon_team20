@@ -28,7 +28,7 @@ function fallbackText(items: In[], gift?: string) {
   if (by('KEEP').length) parts.push(`${join(by('KEEP'))}은(는) 잠시 보관해 두었어.`)
   if (by('LET_GO').length) parts.push(`${join(by('LET_GO'))}은(는) 내려놓았어.`)
   if (gift) parts.push(`그리고 나에게 "${gift}"을(를) 선물로 담았어.`)
-  return parts.join(' ') || '올해의 나에게, 여기까지 정리해 본 시간이 남았어.'
+  return parts.join(' ') || '여기까지 정리해 본 시간이 남았어.'
 }
 
 export async function POST(req: Request) {

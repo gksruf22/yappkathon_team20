@@ -33,9 +33,9 @@ language plpgsql security definer set search_path = public as $$
 begin
   if auth.uid() is null or exists (select 1 from public.gifts where to_user = auth.uid()) then return; end if;
   insert into public.gifts (to_user, wrap_color, line) values
-    (auth.uid(), 'knit', '이어갈 용기 한 줌을 넣었어요'),
-    (auth.uid(), 'gold', '놓아주는 것도 용기예요'),
-    (auth.uid(), 'cream', '천천히 이어가도 돼요');
+    (auth.uid(), 'knit', '연말엔 다들 한두 개쯤 남겨 둬요'),
+    (auth.uid(), 'gold', '놓은 목표도 한 해의 일부예요'),
+    (auth.uid(), 'cream', '내년 일은 내년의 내가 이어서 해요');
 end $$;
 
 revoke all on function public.my_gifts(), public.open_gift(uuid), public.seed_my_gifts() from public, anon;

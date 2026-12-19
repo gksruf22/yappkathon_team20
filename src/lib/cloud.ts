@@ -1,7 +1,7 @@
 import { supabase } from "@/lib/supabase";
 import type { Box, ReceivedGift, WrapColor } from "@/types";
 
-type Row = { items: Box["items"]; ribbon: string; wrap_color: string; letter: string; story: string; packed_at: string };
+type Row = { items: Box["items"]; wrap_color: string; letter: string; story: string; packed_at: string };
 
 /** 내 상자를 서버에 저장한다(사용자당 하나). 실패하면 false: 로컬에는 이미 있으므로 화면은 계속 동작한다. */
 export async function saveMyBox(box: Box, userId: string): Promise<boolean> {
@@ -9,7 +9,7 @@ export async function saveMyBox(box: Box, userId: string): Promise<boolean> {
   const { error } = await supabase.from("boxes").upsert({
     user_id: userId,
     items: box.items,
-    ribbon: box.ribbon,
+    ribbon: "", // 예전 칸(not null). 더는 쓰지 않는다
     wrap_color: box.wrapColor,
     letter: box.letter,
     story: box.story,
@@ -23,12 +23,11 @@ export async function loadMyBox(): Promise<Box | null> {
   if (!supabase) return null;
   const { data } = await supabase
     .from("boxes")
-    .select("items, ribbon, wrap_color, letter, story, packed_at")
+    .select("items, wrap_color, letter, story, packed_at")
     .maybeSingle<Row>();
   if (!data) return null;
   return {
     items: data.items,
-    ribbon: data.ribbon,
     wrapColor: data.wrap_color as Box["wrapColor"],
     letter: data.letter,
     story: data.story ?? "",

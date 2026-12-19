@@ -227,7 +227,7 @@
   }
   a.chip:hover { background: var(--butter); }
 
-  /* 고르는 칩 (예시 항목, 리본 문구, 첫걸음). 고르면 버터색 */
+  /* 고르는 칩 (예시 항목, 첫걸음). 고르면 버터색 */
   .choice {
     display: inline-flex; align-items: center; gap: 6px;
     min-height: 44px; padding: 6px 14px;

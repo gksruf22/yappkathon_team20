@@ -83,7 +83,7 @@ function AskQuestions({ title, decided }: { title: string; decided: boolean }) {
   if (Array.isArray(state)) {
     return (
       <div className="flex flex-col gap-1.5 border-2 border-dashed border-snow/60 p-3 text-sm text-cream">
-        <p className="text-butter">스스로에게 던져볼 질문 · 정하는 건 나예요</p>
+        <p className="text-butter">물어볼 거리가 있어요. 정하는 건 나예요</p>
         {state.map((q) => (
           <p key={q}>{q}</p>
         ))}
@@ -107,7 +107,7 @@ function AskQuestions({ title, decided }: { title: string; decided: boolean }) {
             <LoadingDots />
           </>
         ) : (
-          "고민되면 질문 받아보기"
+          "막히면 질문 받기"
         )}
       </button>
       <span className="text-[13px] text-cream/80">항목 제목이 AI에 전달돼요</span>

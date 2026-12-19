@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { Dday } from "@/components/Dday";
 import { GiftPile } from "@/components/GiftPile";
-import { LockIcon } from "@/components/icons";
+import { LockIcon, UserIcon } from "@/components/icons";
 import { PixelSprite, SPRITES } from "@/components/PixelSprite";
 import { ScaleToFit } from "@/components/ScaleToFit";
+import { supabase } from "@/lib/supabase";
+import { useUser } from "@/lib/useUser";
 import { SkipToChristmas } from "@/components/SkipToChristmas";
 import { ROUTES } from "@/lib/constants";
 import { getToday } from "@/lib/date";
@@ -13,10 +15,16 @@ import { canOpenBox, useToMyselfStore } from "@/store/useToMyselfStore";
 
 export function TreeHome() {
   const wrapColor = useToMyselfStore((state) => state.wrapColor);
+  const user = useUser();
   const canOpen = useToMyselfStore((state) => canOpenBox(state, getToday()));
 
   return (
-    <main id="main" className="flex flex-1 flex-col items-center px-[22px] pb-[30px] pt-11">
+    <main id="main" className="relative flex flex-1 flex-col items-center px-[22px] pb-[30px] pt-11">
+      {supabase && user && (
+        <Link href={ROUTES.profile} aria-label="내 프로필" className="btn-icon absolute left-5 top-6 bg-cream text-berry">
+          <UserIcon />
+        </Link>
+      )}
       <span className="chip">TO. MYSELF</span>
       <h1 className="tag mt-5 text-center font-title text-[22px] leading-[1.3]">
         {canOpen ? (
@@ -27,9 +35,9 @@ export function TreeHome() {
           </>
         ) : (
           <>
-            내 트리예요
+            상자를 트리 아래에
             <br />
-            상자를 아래에 두었어요
+            두었어요
           </>
         )}
       </h1>
@@ -42,7 +50,7 @@ export function TreeHome() {
       </div>
 
       <Link href={ROUTES.gift} className="link-on-knit mt-4 flex items-center">
-        다른 사람에게 선물 놓으러 가기
+        다른 트리에 선물 놓으러 가기
       </Link>
 
       <div className="panel mt-6 flex items-center gap-2 px-[18px] py-3">

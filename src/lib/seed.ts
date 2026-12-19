@@ -1,4 +1,3 @@
-import { RIBBON_PRESETS } from "@/lib/constants";
 import type { Box, ReceivedGift, WrapColor } from "@/types";
 
 export function createSeed(today: string): Box {
@@ -19,11 +18,10 @@ export function createSeed(today: string): Box {
       { id: "seed-3", title: "기타 배우기", decision: "KEEP" },
       { id: "seed-4", title: "블로그 꾸준히 쓰기", decision: "LET_GO" },
     ],
-    ribbon: RIBBON_PRESETS[0],
     wrapColor: "evergreen",
     story: "",
     letter:
-      "다 끝내지 못했지만, 그래도 올해 꽤 잘 버텼어.\n오늘 하루는 아무것도 안 해도 돼.\n그냥 따뜻하게 있어.",
+      "올해 다 못 끝냈어. 그래도 여기까지 왔네.\n오늘은 일 얘기 말고 따뜻한 거 먹자.",
     packedAt: today,
   };
 }
@@ -31,9 +29,9 @@ export function createSeed(today: string): Box {
 /** 서버가 없을 때 보여 주는, 서비스가 보낸 선물 */
 export const createSeedGifts = (): ReceivedGift[] =>
   [
-    ["knit", "이어갈 용기 한 줌을 넣었어요"],
-    ["gold", "놓아주는 것도 용기예요"],
-    ["cream", "천천히 이어가도 돼요"],
+    ["knit", "연말엔 다들 한두 개쯤 남겨 둬요"],
+    ["gold", "놓은 목표도 한 해의 일부예요"],
+    ["cream", "내년 일은 내년의 내가 이어서 해요"],
   ].map(([wrapColor, line], i) => ({
     id: `seed-gift-${i}`,
     wrapColor: wrapColor as WrapColor,

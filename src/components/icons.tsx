@@ -15,3 +15,4 @@ export const BoxIcon = make("box");
 export const LockIcon = make("lock");
 export const SoundIcon = ({ on }: { on: boolean }) => <PixelSprite sprite={ICONS[on ? "soundOn" : "soundOff"]} px={2} className="shrink-0" />;
 export const DownloadIcon = make("download");
+export const UserIcon = make("user");

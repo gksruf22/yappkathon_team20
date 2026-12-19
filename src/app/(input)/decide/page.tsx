@@ -29,26 +29,23 @@ export default function DecidePage() {
         backHref={ROUTES.empty}
         title={
           <>
-            하나씩, 어떻게 할지
+            하나씩
             <br />
-            정해볼까요
+            정해요
           </>
         }
       >
         <div className="flex flex-col gap-2 text-[15px] leading-[1.6] text-cream">
-          <p>못 이룬 목표마다, 나에게 줄 용기를 하나 골라요.</p>
+          <p>목표마다 셋 중 하나를 골라요.</p>
           <ul className="flex flex-col gap-1">
             <li>
-              <span className="text-butter">이어가기</span> 다시 해볼 용기.
-              내년의 작은 첫걸음이 돼요
+              <span className="text-butter">이어가기</span> 내년에 할 첫걸음을 하나 적어요
             </li>
             <li>
-              <span className="text-butter">보관하기</span> 잠시 둘 용기. 그대로
-              상자에 들어가요
+              <span className="text-butter">보관하기</span> 지금은 그대로 상자에 넣어요
             </li>
             <li>
-              <span className="text-butter">내려놓기</span> 놓아줄 용기. 눈처럼
-              사라지고 상자에 넣지 않아요
+              <span className="text-butter">내려놓기</span> 상자에 넣지 않고 두고 가요
             </li>
           </ul>
         </div>

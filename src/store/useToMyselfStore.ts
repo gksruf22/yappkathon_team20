@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { DEMO_MODE, OPEN_DATE, RIBBON_PRESETS } from "@/lib/constants";
+import { DEMO_MODE, OPEN_DATE } from "@/lib/constants";
 import { createSeed, createSeedGifts } from "@/lib/seed";
 import type { Box, Item, ReceivedGift } from "@/types";
 
@@ -16,7 +16,7 @@ interface ToMyselfActions {
   updateItem: (id: string, patch: Partial<Omit<Item, "id">>) => void;
   removeItem: (id: string) => void;
   updateWrapping: (
-    patch: Partial<Pick<Box, "ribbon" | "wrapColor" | "letter" | "story">>,
+    patch: Partial<Pick<Box, "wrapColor" | "letter" | "story">>,
   ) => void;
   pack: (today: string) => void;
   /** 서버에 저장된 내 상자를 이 기기로 가져온다 */
@@ -30,7 +30,6 @@ interface ToMyselfActions {
 
 const initialState: ToMyselfState = {
   items: [],
-  ribbon: RIBBON_PRESETS[0],
   wrapColor: "evergreen",
   letter: "",
   story: "",

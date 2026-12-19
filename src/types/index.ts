@@ -18,7 +18,6 @@ export type WrapColor =
 
 export interface Box {
   items: Item[];
-  ribbon: string;
   wrapColor: WrapColor;
   letter: string;
   /** 다른 사람에게 보여 주는, 내가 직접 쓴 한 줄 이야기(선택) */

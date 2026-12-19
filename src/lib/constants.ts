@@ -17,6 +17,7 @@ export const ROUTES = {
   share: "/share",
   login: "/login",
   gift: "/gift",
+  profile: "/profile",
 } as const;
 
 export const SUGGESTED_ITEMS = [
@@ -32,14 +33,6 @@ export const DECISIONS: { value: Decision; label: string; pill: string }[] = [
   { value: "CONTINUE", label: "이어가기", pill: "pill-continue" },
   { value: "KEEP", label: "보관하기", pill: "pill-keep" },
   { value: "LET_GO", label: "내려놓기", pill: "pill-letgo" },
-];
-
-export const RIBBON_PRESETS = [
-  "아무것도 하지 않아도 되는 하루",
-  "더 이상 자책하지 않을 자유",
-  "다시 시작할 수 있는 기회",
-  "나를 위한 작은 도전",
-  "올해도 꽤 잘 버텼다는 인정",
 ];
 
 /** 이야기와 응원의 말에서 막는 말. 서버(supabase/story.sql)와 같은 목록이다. */

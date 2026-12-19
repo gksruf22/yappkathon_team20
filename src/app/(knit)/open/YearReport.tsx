@@ -6,16 +6,10 @@ import { getYearReport } from "@/lib/api";
 import type { Item } from "@/types";
 
 /**
- * 선택 기능: 동의해야만 항목과 리본 문구를 서버로 보낸다.
+ * 선택 기능: 동의해야만 항목 제목을 서버로 보낸다.
  * 내려놓은 일은 다시 보여주지 않기로 했으므로 items에 넣지 않는다.
  */
-export function YearReport({
-  items,
-  ribbon,
-}: {
-  items: Item[];
-  ribbon: string;
-}) {
+export function YearReport({ items }: { items: Item[] }) {
   const [agreed, setAgreed] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
   const [report, setReport] = useState("");
@@ -23,7 +17,7 @@ export function YearReport({
   const loadReport = async () => {
     setStatus("loading");
     try {
-      setReport((await getYearReport(items, ribbon)).report);
+      setReport((await getYearReport(items)).report);
       setStatus("idle");
     } catch {
       setStatus("error");
@@ -46,7 +40,7 @@ export function YearReport({
               onChange={(event) => setAgreed(event.target.checked)}
               className="mt-0.5 size-5 shrink-0 accent-evergreen"
             />
-            이어가기·보관하기 항목과 리본 문구를 서버와 AI로 보내는 데 동의해요.
+            이어가기·보관하기 항목을 서버와 AI로 보내는 데 동의해요.
             서버에 저장하지 않아요.
           </label>
           <button

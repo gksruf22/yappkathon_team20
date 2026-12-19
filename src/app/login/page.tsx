@@ -28,9 +28,7 @@ export default function LoginPage() {
           내 트리를 만들어요
         </h1>
         <p className="text-center leading-[1.7] text-cream">
-          로그인하면 내 상자와 트리가 저장돼요.
-          <br />
-          다른 기기에서도 그대로 열 수 있어요.
+          로그인하면 상자와 트리가 저장돼요.
           <br />
           이름과 이메일은 다른 사람에게 보이지 않아요.
         </p>

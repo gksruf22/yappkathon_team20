@@ -16,7 +16,7 @@ const FLAKES = [
 
 /** PNG로 저장되는 360×640 카드. 끝내지 못한 일의 목록은 절대 넣지 않는다. */
 export function ShareCard({ ref }: { ref: Ref<HTMLDivElement> }) {
-  const { items, ribbon, wrapColor, letter } = useToMyselfStore();
+  const { items, wrapColor, letter } = useToMyselfStore();
   const letGoCount = items.filter((i) => i.decision === "LET_GO").length;
   const firstSentence = getFirstSentence(letter);
 
@@ -50,11 +50,8 @@ export function ShareCard({ ref }: { ref: Ref<HTMLDivElement> }) {
         className="tag mt-6 flex w-full flex-col items-center gap-2 text-center"
       >
         <p className="text-sm text-cocoa-soft">올해 나에게 준 선물</p>
-        <p className="text-balance font-title text-[22px] leading-[1.3]">
-          {ribbon}
-        </p>
         {firstSentence && (
-          <p className="line-clamp-3 text-balance text-[15px] leading-[1.6]">
+          <p className="line-clamp-3 text-balance font-title text-[19px] leading-[1.5]">
             “{firstSentence}”
           </p>
         )}

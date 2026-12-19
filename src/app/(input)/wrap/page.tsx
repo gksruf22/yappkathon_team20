@@ -1,25 +1,23 @@
 "use client";
 
 import { redirect, useRouter } from "next/navigation";
-import { useState } from "react";
 import { GiftBox, WRAP_STYLES } from "@/components/GiftBox";
 import { MailIcon } from "@/components/icons";
 import { StepHeader } from "@/components/StepHeader";
 import { saveMyBox } from "@/lib/cloud";
-import { BLOCKED_WORDS, RIBBON_PRESETS, ROUTES } from "@/lib/constants";
+import { BLOCKED_WORDS, ROUTES } from "@/lib/constants";
 import { getToday } from "@/lib/date";
 import { supabase } from "@/lib/supabase";
 import { useUser } from "@/lib/useUser";
 import { useToMyselfStore } from "@/store/useToMyselfStore";
 import type { WrapColor } from "@/types";
-import { LetterHint } from "./LetterHint";
 
 const WRAP_COLORS = Object.keys(WRAP_STYLES) as WrapColor[];
 
 export default function WrapPage() {
   const router = useRouter();
   const user = useUser();
-  const { items, ribbon, wrapColor, letter, story = "", updateWrapping, pack } =
+  const { items, wrapColor, letter, story = "", updateWrapping, pack } =
     useToMyselfStore();
   const storyBlocked = BLOCKED_WORDS.test(story);
 
@@ -33,12 +31,8 @@ export default function WrapPage() {
     }
     const today = getToday();
     pack(today);
-    if (user) void saveMyBox({ items, ribbon, wrapColor, letter, story, packedAt: today }, user.id);
+    if (user) void saveMyBox({ items, wrapColor, letter, story, packedAt: today }, user.id);
   };
-
-  const [isCustomRibbon, setIsCustomRibbon] = useState(
-    !RIBBON_PRESETS.includes(ribbon),
-  );
 
   if (items.some((item) => !item.decision)) redirect(ROUTES.decide);
 
@@ -54,7 +48,7 @@ export default function WrapPage() {
           <>
             {packedCount > 0
               ? `상자에 ${packedCount}개가 담겼어요.`
-              : "리본과 편지를 담을게요."}
+              : "편지를 담을게요."}
             <br />
             예쁘게 포장해줄까요?
           </>
@@ -88,55 +82,6 @@ export default function WrapPage() {
       </section>
 
       <section className="flex flex-col gap-2.5">
-        <h2 id="ribbon-title" className="font-title text-lg">
-          리본에 달 한 줄
-        </h2>
-        <div className="flex flex-wrap gap-2">
-          {RIBBON_PRESETS.map((preset) => {
-            const selected = !isCustomRibbon && ribbon === preset;
-            return (
-              <button
-                key={preset}
-                type="button"
-                aria-pressed={selected}
-                onClick={() => {
-                  setIsCustomRibbon(false);
-                  updateWrapping({ ribbon: preset });
-                }}
-                className="choice text-sm"
-              >
-                {preset}
-                {selected && " ✓"}
-              </button>
-            );
-          })}
-          <button
-            type="button"
-            aria-pressed={isCustomRibbon}
-            onClick={() => {
-              if (isCustomRibbon) return;
-              setIsCustomRibbon(true);
-              updateWrapping({ ribbon: "" });
-            }}
-            className="choice border-dashed text-sm"
-          >
-            직접 쓰기
-          </button>
-        </div>
-        {isCustomRibbon && (
-          <input
-            autoFocus
-            aria-labelledby="ribbon-title"
-            value={ribbon}
-            onChange={(event) => updateWrapping({ ribbon: event.target.value })}
-            maxLength={30}
-            placeholder="나에게 주고 싶은 것"
-            className="field"
-          />
-        )}
-      </section>
-
-      <section className="flex flex-col gap-2.5">
         <label
           htmlFor="letter"
           className="flex items-center gap-2 font-title text-lg"
@@ -144,7 +89,7 @@ export default function WrapPage() {
           <span className="text-butter">
             <MailIcon />
           </span>
-          올해의 나에게 쓰는 편지
+          열어볼 나에게 쓰는 편지
         </label>
         <textarea
           id="letter"
@@ -152,24 +97,11 @@ export default function WrapPage() {
           value={letter}
           onChange={(event) => updateWrapping({ letter: event.target.value })}
           maxLength={300}
-          placeholder="올해의 나에게 하고 싶은 말"
+          placeholder="12월 25일의 나에게 하고 싶은 말"
           className="field bg-oatmeal"
         />
         <span className="-mt-1 self-end text-[13px] text-cream/80">
           {letter.length}/300
-        </span>
-        <LetterHint
-          key={isCustomRibbon ? "custom" : ribbon}
-          ribbon={ribbon}
-          onSelect={(sentence) => {
-            if (letter.startsWith(sentence)) return;
-            updateWrapping({
-              letter: letter ? `${sentence}\n${letter}` : sentence,
-            });
-          }}
-        />
-        <span className="text-sm text-cream">
-          12월 25일에 상자와 함께 열려요
         </span>
       </section>
 
@@ -187,8 +119,8 @@ export default function WrapPage() {
           className="resize-none border-2 border-ink bg-oatmeal p-3.5 leading-[1.7] placeholder:text-cocoa-soft"
         />
         <span className="text-sm text-cream">
-          적으면 다른 사람이 이 한 줄을 읽고 응원의 말을 보내요. 이름은 보이지 않아요. 비워 두면 공개되지
-          않고, 내 목표 목록은 어느 쪽이든 공개되지 않아요
+          적으면 다른 사람이 읽고 응원을 보내요. 이름은 보이지 않고, 목표 목록은 공개되지 않아요. 비워
+          두면 아무것도 공개되지 않아요
         </span>
         {storyBlocked && (
           <span role="alert" className="text-sm text-butter">
@@ -198,14 +130,9 @@ export default function WrapPage() {
       </section>
 
       <div className="cta-dock mt-auto flex flex-col gap-2">
-        {!ribbon.trim() && (
-          <p className="text-center text-sm text-butter">
-            리본에 달 한 줄을 적으면 포장할 수 있어요
-          </p>
-        )}
         <button
           type="button"
-          disabled={!ribbon.trim() || storyBlocked}
+          disabled={storyBlocked}
           onClick={packAndSave}
           className="btn-primary"
         >

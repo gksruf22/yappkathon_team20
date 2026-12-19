@@ -27,12 +27,12 @@ const popAt = (order: number): CSSProperties => ({
   animationDelay: `${1.2 + order * 0.15}s`,
 });
 
-/** 상자에서 나온 것들: 리본 문구 → 편지 → 이어가기 → 보관하기 → 내려놓은 개수 */
+/** 상자에서 나온 것들: 편지 → 이어가기 → 보관하기 → 내려놓은 개수 */
 export function Contents({
-  box: { items, ribbon, letter },
+  box: { items, letter },
   packedAt,
 }: {
-  box: Pick<Box, "items" | "ribbon" | "letter">;
+  box: Pick<Box, "items" | "letter">;
   packedAt: string;
 }) {
   const continued = items.filter((item) => item.decision === "CONTINUE");
@@ -55,21 +55,15 @@ export function Contents({
     <>
       <div className="pop" style={popAt(-1)}>
         <p className="tag text-center font-title text-lg leading-[1.5]">
-          올해 나에게 준 선물은
+          끝내지 못한 목표 {items.length}개
           <br />
           {[
-            continued.length > 0 && `이어갈 용기 ${continued.length}개`,
-            kept.length > 0 && `잠시 둘 용기 ${kept.length}개`,
-            letGoCount > 0 && `놓아줄 용기 ${letGoCount}개`,
+            continued.length > 0 && `이어가기 ${continued.length}`,
+            kept.length > 0 && `보관 ${kept.length}`,
+            letGoCount > 0 && `내려놓기 ${letGoCount}`,
           ]
             .filter(Boolean)
             .join(", ")}
-        </p>
-      </div>
-
-      <div className="pop" style={popAt(0)}>
-        <p className="sticker bg-butter px-5 py-2.5 text-center font-title text-lg text-berry">
-          {ribbon}
         </p>
       </div>
 
@@ -80,7 +74,7 @@ export function Contents({
               <span className="text-berry">
                 <MailIcon />
               </span>
-              올해의 나에게
+              나에게 온 편지
             </h2>
             <p className="whitespace-pre-line leading-[1.7]">{letter}</p>
             <span className="self-end text-sm text-cocoa-soft">
@@ -92,7 +86,7 @@ export function Contents({
 
       {continued.length > 0 && (
         <section className="pop flex w-full flex-col gap-3" style={popAt(2)}>
-          <h2 className="chip self-start">내년의 나에게 건네는 시작</h2>
+          <h2 className="chip self-start">내년에 이어갈 것</h2>
           {continued.map((item) => (
             <div
               key={item.id}
@@ -116,7 +110,7 @@ export function Contents({
 
       {kept.length > 0 && (
         <section className="pop flex w-full flex-col gap-3" style={popAt(3)}>
-          <h2 className="chip self-start">아직 네 것, 언젠가 다시 꺼내 봐</h2>
+          <h2 className="chip self-start">보관해 둔 것</h2>
           {kept.map((item) => (
             <div
               key={item.id}
@@ -147,7 +141,7 @@ export function Contents({
 
       {continued.length + kept.length > 0 && (
         <div className="pop w-full" style={popAt(5)}>
-          <YearReport items={[...continued, ...kept]} ribbon={ribbon} />
+          <YearReport items={[...continued, ...kept]} />
         </div>
       )}
 

@@ -76,7 +76,7 @@ export default function GiftPage() {
 
       {sent && (
         <p role="status" className="tag text-center text-sm">
-          {sent}. 누가 보냈는지는 알려지지 않아요
+          {sent}
         </p>
       )}
 
@@ -165,7 +165,7 @@ export default function GiftPage() {
                 rows={4}
                 autoFocus
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="이 이야기를 읽고 건네고 싶은 말을 적어 주세요"
+                placeholder="읽고 떠오른 말을 적어 주세요"
                 className="resize-none border-[3px] border-ink bg-snow p-3 leading-[1.6]"
               />
             </label>
