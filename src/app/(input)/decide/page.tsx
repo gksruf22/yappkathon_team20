@@ -5,13 +5,21 @@ import { redirect } from "next/navigation";
 import { StepHeader } from "@/components/StepHeader";
 import { ROUTES } from "@/lib/constants";
 import { useToMyselfStore } from "@/store/useToMyselfStore";
-import { DecideCard } from "./DecideCard";
+import { DecideCard, decideCardId } from "./DecideCard";
 
 export default function DecidePage() {
   const items = useToMyselfStore((state) => state.items);
   if (items.length === 0) redirect(ROUTES.empty);
 
-  const undecided = items.filter((item) => !item.decision).length;
+  const undecided = items.filter((item) => !item.decision);
+
+  // 아직 정하지 않은 항목으로 데려가고, 첫 선택 버튼에 포커스를 둔다
+  const goToUndecided = () => {
+    const card = document.getElementById(decideCardId(undecided[0].id));
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    card?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    card?.querySelector("button")?.focus({ preventScroll: true });
+  };
 
   return (
     <>
@@ -50,10 +58,15 @@ export default function DecidePage() {
         <DecideCard key={item.id} item={item} />
       ))}
 
-      <div className="mt-auto">
-        {undecided > 0 ? (
-          <button type="button" disabled className="btn-primary">
-            {undecided}개만 더 정하면 돼요
+      <div className="cta-dock mt-auto">
+        {undecided.length > 0 ? (
+          <button
+            type="button"
+            data-pending=""
+            onClick={goToUndecided}
+            className="btn-primary"
+          >
+            {undecided.length}개만 더 정하면 돼요
           </button>
         ) : (
           <Link href={ROUTES.wrap} className="btn-primary">

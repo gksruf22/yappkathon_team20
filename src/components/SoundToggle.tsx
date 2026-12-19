@@ -32,13 +32,14 @@ export function SoundToggle() {
   }, [soundOn]);
 
   return (
+    // 1~3단계 머리줄(위 24px, 오른쪽 20px)의 빈 자리에 맞춘다
     <div className="pointer-events-none absolute inset-x-0 top-0 z-20 mx-auto w-full max-w-[430px]">
       <button
         type="button"
         aria-label="소리"
         aria-pressed={soundOn}
         onClick={toggleSound}
-        className="pointer-events-auto absolute right-3 top-3 flex size-11 items-center justify-center rounded-full bg-cream text-berry shadow-[0_3px_0_rgba(0,0,0,.2)]"
+        className="btn-icon pointer-events-auto absolute right-5 top-6 bg-cream text-berry"
       >
         <SoundIcon on={soundOn} />
       </button>

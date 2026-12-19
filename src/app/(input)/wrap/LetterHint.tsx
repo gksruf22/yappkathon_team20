@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { LoadingDots } from "@/components/LoadingDots";
 import { getLetterHint } from "@/lib/api";
 import type { LetterHintRes } from "@/lib/letterHint";
 
@@ -27,16 +28,23 @@ export function LetterHint({
         type="button"
         onClick={loadHint}
         disabled={isLoading}
-        className="min-h-11 self-start text-sm text-evergreen underline underline-offset-4"
+        className="min-h-11 self-start text-sm text-butter underline underline-offset-4 hover:text-snow disabled:no-underline"
       >
-        {isLoading ? "첫 문장 고르는 중" : "첫 문장 제안받기"}
+        {isLoading ? (
+          <>
+            첫 문장 고르는 중
+            <LoadingDots />
+          </>
+        ) : (
+          "첫 문장 제안받기"
+        )}
       </button>
     );
   }
 
   return (
     <div className="flex flex-col gap-2">
-      <p role="status" className="text-[13px] text-evergreen">
+      <p role="status" className="text-[13px] text-butter">
         {hint.fallback ? "이렇게 시작해도 돼요" : "AI 제안"} · 누르면 편지 맨
         앞에 들어가요
       </p>
@@ -45,7 +53,7 @@ export function LetterHint({
           key={sentence}
           type="button"
           onClick={() => onSelect(sentence)}
-          className="min-h-11 rounded-[14px] border-2 border-cream bg-white px-3.5 py-2 text-left text-[15px]"
+          className="choice"
         >
           {sentence}
         </button>
