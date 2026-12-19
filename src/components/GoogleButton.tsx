@@ -13,11 +13,11 @@ export const signInWithGoogle = (next: string) =>
  * Google 로그인 버튼 (Google 브랜드 가이드: 흰 배경, 1px 회색 테두리, 4색 G 로고, Roboto 14px 중간 굵기,
  * "Google 계정으로 로그인"). 브랜드 규격이라 이 앱의 픽셀 폰트와 색을 쓰지 않는다.
  */
-export function GoogleButton({ next }: { next: string }) {
+export function GoogleButton({ next }: { next: string | (() => string) }) {
   return (
     <button
       type="button"
-      onClick={() => signInWithGoogle(next)}
+      onClick={() => signInWithGoogle(typeof next === "function" ? next() : next)}
       style={{
         display: "flex",
         alignItems: "center",

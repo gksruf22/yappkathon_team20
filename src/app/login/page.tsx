@@ -34,7 +34,7 @@ export default function LoginPage() {
         </p>
 
         {supabase ? (
-          <GoogleButton next={nextPath()} />
+          <GoogleButton next={nextPath} />
         ) : (
           <p className="tag text-center text-sm leading-[1.6]">
             로그인이 아직 설정되지 않았어요.
