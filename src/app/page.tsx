@@ -28,7 +28,7 @@ export default function HomePage() {
 
         <div className="min-h-12 flex-1" />
 
-        <div className="tag mb-7 flex w-[330px] flex-col items-center gap-1.5 text-center">
+        <div className="tag mb-7 flex w-full max-w-[330px] flex-col px-4 items-center gap-1.5 text-center">
           <span
             aria-hidden="true"
             className="absolute -top-[30px] left-1/2 h-10 w-0.5 -translate-x-1/2 bg-gold-light"
@@ -46,7 +46,7 @@ export default function HomePage() {
             <br />
             못 이룬 목표를 이어갈 용기, 놓아줄 용기.
           </p>
-          <ol className="mt-1 flex items-center gap-2 font-title text-sm">
+          <ol className="mt-1 flex flex-wrap items-center justify-center gap-2 font-title text-sm">
             {["적기", "정하기", "포장하기"].map((step, i) => (
               <li key={step} className="border-2 border-ink bg-butter px-2 py-0.5">
                 {i + 1} {step}

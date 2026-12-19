@@ -22,7 +22,7 @@ export function StepHeader({
         <Link
           href={backHref}
           aria-label="뒤로"
-          className="flex size-11 items-center justify-center rounded-full bg-paper text-cocoa [text-shadow:none]"
+          className="btn-icon"
         >
           <BackIcon />
         </Link>
@@ -30,7 +30,7 @@ export function StepHeader({
           {[1, 2, 3].map((n) => (
             <span
               key={n}
-              className={`h-2 rounded-full ${n === step ? "w-7" : "w-2"} ${
+              className={`h-2 ${n === step ? "w-7" : "w-2"} ${
                 n <= step ? "bg-butter" : "bg-snow/40"
               }`}
             />

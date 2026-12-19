@@ -75,10 +75,7 @@ export function Contents({
 
       {letter.trim() && (
         <div className="pop w-full" style={popAt(1)}>
-          <section
-            className="tag flex flex-col gap-3"
-            
-          >
+          <section className="tag flex flex-col gap-3">
             <h2 className="flex items-center gap-2 font-title text-[22px]">
               <span className="text-berry">
                 <MailIcon />
@@ -99,9 +96,9 @@ export function Contents({
           {continued.map((item) => (
             <div
               key={item.id}
-              className="sticker flex items-center gap-3 rounded-[22px] bg-evergreen px-[18px] py-4 text-snow"
+              className="sticker flex items-center gap-3 bg-evergreen px-[18px] py-4 text-snow"
             >
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-snow text-evergreen">
+              <span className="flex size-9 shrink-0 items-center justify-center border-2 border-ink bg-snow text-evergreen">
                 <SproutIcon />
               </span>
               {item.firstStep?.trim() ? (
@@ -123,9 +120,9 @@ export function Contents({
           {kept.map((item) => (
             <div
               key={item.id}
-              className="sticker flex items-center gap-3 rounded-[22px] bg-gold-light px-[18px] py-4"
+              className="sticker flex items-center gap-3 bg-gold-light px-[18px] py-4"
             >
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-snow text-gold-dark">
+              <span className="flex size-9 shrink-0 items-center justify-center border-2 border-ink bg-snow text-gold-dark">
                 <BoxIcon />
               </span>
               {item.title}
@@ -136,7 +133,7 @@ export function Contents({
 
       {letGoCount > 0 && (
         <div className="pop w-full" style={popAt(4)}>
-          <div className="flex flex-col items-center gap-1.5 rounded-[28px] border-[3px] border-ink bg-snow px-5 py-6 text-center shadow-[var(--drop)]">
+          <div className="panel flex flex-col items-center gap-1.5 text-center">
             <p className="font-title text-[22px]">
               그리고 {letGoCount}개는 두고 왔어
             </p>

@@ -43,10 +43,6 @@ export default function WrapPage() {
   if (items.some((item) => !item.decision)) redirect(ROUTES.decide);
 
   const packedCount = items.filter((i) => i.decision !== "LET_GO").length;
-  const ribbonClass = (selected: boolean) =>
-    `min-h-11 rounded-full border-2 px-3.5 text-sm ${
-      selected ? "border-ink bg-butter" : "border-ink bg-paper"
-    }`;
 
   return (
     <>
@@ -70,8 +66,13 @@ export default function WrapPage() {
       </div>
 
       <section className="flex flex-col gap-2.5">
-        <h2 className="font-title text-lg">포장지</h2>
-        <div className="flex gap-3">
+        <h2 className="font-title text-lg">
+          포장지
+          <span className="ml-2 text-[15px] text-butter">
+            {WRAP_STYLES[wrapColor]?.label}
+          </span>
+        </h2>
+        <div className="flex gap-4 pl-1 pt-1">
           {WRAP_COLORS.map((color) => (
             <button
               key={color}
@@ -79,12 +80,8 @@ export default function WrapPage() {
               aria-label={WRAP_STYLES[color].label}
               aria-pressed={wrapColor === color}
               onClick={() => updateWrapping({ wrapColor: color })}
-              className="sticker size-12 rounded-full"
-              style={{
-                background: WRAP_STYLES[color].swatch,
-                boxShadow:
-                  wrapColor === color ? "0 0 0 3px var(--cocoa)" : undefined,
-              }}
+              className="swatch"
+              style={{ background: WRAP_STYLES[color].swatch }}
             />
           ))}
         </div>
@@ -106,7 +103,7 @@ export default function WrapPage() {
                   setIsCustomRibbon(false);
                   updateWrapping({ ribbon: preset });
                 }}
-                className={ribbonClass(selected)}
+                className="choice text-sm"
               >
                 {preset}
                 {selected && " ✓"}
@@ -121,7 +118,7 @@ export default function WrapPage() {
               setIsCustomRibbon(true);
               updateWrapping({ ribbon: "" });
             }}
-            className={`${ribbonClass(isCustomRibbon)} border-dashed`}
+            className="choice border-dashed text-sm"
           >
             직접 쓰기
           </button>
@@ -134,7 +131,7 @@ export default function WrapPage() {
             onChange={(event) => updateWrapping({ ribbon: event.target.value })}
             maxLength={30}
             placeholder="나에게 주고 싶은 것"
-            className="h-[52px] rounded-[18px] border-2 border-ink bg-paper px-4 placeholder:text-cocoa-soft"
+            className="field"
           />
         )}
       </section>
@@ -156,8 +153,11 @@ export default function WrapPage() {
           onChange={(event) => updateWrapping({ letter: event.target.value })}
           maxLength={300}
           placeholder="올해의 나에게 하고 싶은 말"
-          className="resize-none rounded-[18px] border-2 border-ink bg-oatmeal p-3.5 leading-[1.7] placeholder:text-cocoa-soft"
+          className="field bg-oatmeal"
         />
+        <span className="-mt-1 self-end text-[13px] text-cream/80">
+          {letter.length}/300
+        </span>
         <LetterHint
           key={isCustomRibbon ? "custom" : ribbon}
           ribbon={ribbon}
@@ -197,7 +197,12 @@ export default function WrapPage() {
         )}
       </section>
 
-      <div className="mt-auto">
+      <div className="cta-dock mt-auto flex flex-col gap-2">
+        {!ribbon.trim() && (
+          <p className="text-center text-sm text-butter">
+            리본에 달 한 줄을 적으면 포장할 수 있어요
+          </p>
+        )}
         <button
           type="button"
           disabled={!ribbon.trim() || storyBlocked}
