@@ -6,7 +6,7 @@ import { GiftBox, WRAP_STYLES } from "@/components/GiftBox";
 import { MailIcon } from "@/components/icons";
 import { StepHeader } from "@/components/StepHeader";
 import { saveMyBox } from "@/lib/cloud";
-import { RIBBON_PRESETS, ROUTES } from "@/lib/constants";
+import { BLOCKED_WORDS, RIBBON_PRESETS, ROUTES } from "@/lib/constants";
 import { getToday } from "@/lib/date";
 import { supabase } from "@/lib/supabase";
 import { useUser } from "@/lib/useUser";
@@ -19,10 +19,13 @@ const WRAP_COLORS = Object.keys(WRAP_STYLES) as WrapColor[];
 export default function WrapPage() {
   const router = useRouter();
   const user = useUser();
-  const { items, ribbon, wrapColor, letter, updateWrapping, pack } =
+  const { items, ribbon, wrapColor, letter, story = "", updateWrapping, pack } =
     useToMyselfStore();
+  const storyBlocked = BLOCKED_WORDS.test(story);
+
   // 포장 직전에 로그인한다. 로그인이 설정되지 않은 환경에서는 이 기기에만 저장한다.
   const packAndSave = () => {
+    if (storyBlocked) return;
     if (supabase && user === undefined) return;
     if (supabase && user === null) {
       router.push(`${ROUTES.login}?next=${ROUTES.wrap}`);
@@ -30,7 +33,7 @@ export default function WrapPage() {
     }
     const today = getToday();
     pack(today);
-    if (user) void saveMyBox({ items, ribbon, wrapColor, letter, packedAt: today }, user.id);
+    if (user) void saveMyBox({ items, ribbon, wrapColor, letter, story, packedAt: today }, user.id);
   };
 
   const [isCustomRibbon, setIsCustomRibbon] = useState(
@@ -170,10 +173,34 @@ export default function WrapPage() {
         </span>
       </section>
 
+      <section className="flex flex-col gap-2.5">
+        <label htmlFor="story" className="font-title text-lg">
+          다른 사람에게 보여 줄 내 이야기 (선택)
+        </label>
+        <textarea
+          id="story"
+          rows={3}
+          value={story}
+          onChange={(event) => updateWrapping({ story: event.target.value })}
+          maxLength={100}
+          placeholder="예: 기타를 올해도 못 쳤어요. 다시 잡아볼지 고민 중이에요"
+          className="resize-none border-2 border-ink bg-oatmeal p-3.5 leading-[1.7] placeholder:text-cocoa-soft"
+        />
+        <span className="text-sm text-cream">
+          적으면 다른 사람이 이 한 줄을 읽고 응원의 말을 보내요. 이름은 보이지 않아요. 비워 두면 공개되지
+          않고, 내 목표 목록은 어느 쪽이든 공개되지 않아요
+        </span>
+        {storyBlocked && (
+          <span role="alert" className="text-sm text-butter">
+            이 표현은 공개할 수 없어요. 다른 말로 써 주세요
+          </span>
+        )}
+      </section>
+
       <div className="mt-auto">
         <button
           type="button"
-          disabled={!ribbon.trim()}
+          disabled={!ribbon.trim() || storyBlocked}
           onClick={packAndSave}
           className="btn-primary"
         >

@@ -42,11 +42,5 @@ export const RIBBON_PRESETS = [
   "올해도 꽤 잘 버텼다는 인정",
 ];
 
-/** 익명으로 보내는 선물의 한 줄 */
-export const GIFT_LINES = [
-  "이어갈 용기 한 줌을 보내요",
-  "놓아주는 것도 용기예요",
-  "천천히 이어가도 돼요",
-  "올해도 여기까지 왔어요",
-  "내년의 작은 첫걸음을 응원해요",
-] as const;
+/** 이야기와 응원의 말에서 막는 말. 서버(supabase/story.sql)와 같은 목록이다. */
+export const BLOCKED_WORDS = /씨발|시발|병신|지랄|꺼져|죽어|죽고|자살|쓰레기/;

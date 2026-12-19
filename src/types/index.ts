@@ -21,6 +21,8 @@ export interface Box {
   ribbon: string;
   wrapColor: WrapColor;
   letter: string;
+  /** 다른 사람에게 보여 주는, 내가 직접 쓴 한 줄 이야기(선택) */
+  story: string;
   /** 포장한 날 (로컬 YYYY-MM-DD). 포장 전이면 null */
   packedAt: string | null;
 }

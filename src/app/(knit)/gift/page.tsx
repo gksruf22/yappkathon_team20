@@ -6,7 +6,7 @@ import { GoogleButton } from "@/components/GoogleButton";
 import { WRAP_STYLES } from "@/components/GiftBox";
 import { PixelSprite } from "@/components/PixelSprite";
 import { browseTrees, sendGift, type SendResult, type TreeCard } from "@/lib/cloud";
-import { GIFT_LINES, ROUTES } from "@/lib/constants";
+import { BLOCKED_WORDS, ROUTES } from "@/lib/constants";
 import { BOX_PALETTES, box } from "@/lib/pixelart";
 import { supabase } from "@/lib/supabase";
 import { useUser } from "@/lib/useUser";
@@ -27,8 +27,7 @@ export default function GiftPage() {
   const [trees, setTrees] = useState<TreeCard[] | null | undefined>(undefined);
   const [target, setTarget] = useState<TreeCard | null>(null);
   const [color, setColor] = useState<WrapColor>("knit");
-  const [line, setLine] = useState<string>(GIFT_LINES[0]);
-  const [custom, setCustom] = useState("");
+  const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [sent, setSent] = useState("");
@@ -44,17 +43,18 @@ export default function GiftPage() {
     return () => window.removeEventListener("keydown", close);
   }, [target]);
 
+  const blocked = BLOCKED_WORDS.test(message);
   const send = async () => {
-    if (!target || busy) return;
+    if (!target || busy || !message.trim() || blocked) return;
     setBusy(true);
     setError("");
-    const result = await sendGift(target.userId, color, custom.trim() || line);
+    const result = await sendGift(target.userId, color, message.trim());
     setBusy(false);
     if (result === "ok") {
       setSent(`${target.nickname}의 트리에 선물을 놓았어요`);
       setTrees((list) => list?.filter((t) => t.userId !== target.userId));
       setTarget(null);
-      setCustom("");
+      setMessage("");
     } else setError(MESSAGES[result]);
   };
 
@@ -100,10 +100,11 @@ export default function GiftPage() {
       ) : (
         <ul className="flex w-full flex-col gap-3">
           {trees.map((t) => (
-            <li key={t.userId} className="tag flex items-center gap-3">
+            <li key={t.userId} className="tag flex items-start gap-3">
               <PixelSprite sprite={BOXES[t.wrapColor]} px={2} />
               <div className="min-w-0 flex-1">
                 <p className="font-title">{t.nickname}</p>
+                <p className="my-1 whitespace-pre-line leading-[1.5]">{t.story}</p>
                 <p className="text-sm text-cocoa-soft">받은 선물 {t.received}개</p>
               </div>
               <button
@@ -112,6 +113,7 @@ export default function GiftPage() {
                   setTarget(t);
                   setError("");
                   setSent("");
+                  setMessage("");
                 }}
                 className="btn-secondary !w-auto !min-w-0 px-4"
               >
@@ -151,33 +153,27 @@ export default function GiftPage() {
               ))}
             </div>
 
-            <div role="radiogroup" aria-label="한 줄" className="flex flex-col gap-2">
-              {GIFT_LINES.map((l) => (
-                <button
-                  key={l}
-                  type="button"
-                  role="radio"
-                  aria-checked={!custom && line === l}
-                  onClick={() => {
-                    setLine(l);
-                    setCustom("");
-                  }}
-                  className={`min-h-11 border-[3px] border-ink px-3 text-left text-sm ${!custom && line === l ? "bg-butter" : "bg-snow"}`}
-                >
-                  {l}
-                </button>
-              ))}
-            </div>
+            <blockquote className="border-l-[3px] border-ink pl-3 text-sm leading-[1.6] text-cocoa-soft">
+              {target.story}
+            </blockquote>
 
             <label className="flex flex-col gap-1 text-sm">
-              직접 쓰기 (40자까지)
-              <input
-                value={custom}
-                maxLength={40}
-                onChange={(e) => setCustom(e.target.value)}
-                className="min-h-11 border-[3px] border-ink bg-snow px-3"
+              응원의 말 (100자까지)
+              <textarea
+                value={message}
+                maxLength={100}
+                rows={4}
+                autoFocus
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="이 이야기를 읽고 건네고 싶은 말을 적어 주세요"
+                className="resize-none border-[3px] border-ink bg-snow p-3 leading-[1.6]"
               />
             </label>
+            {blocked && (
+              <p role="alert" className="text-sm text-berry">
+                이 표현은 보낼 수 없어요. 다른 말로 써 주세요
+              </p>
+            )}
 
             {error && (
               <p role="alert" className="text-sm text-berry">
@@ -189,7 +185,7 @@ export default function GiftPage() {
               <button type="button" onClick={() => setTarget(null)} className="btn-secondary">
                 닫기
               </button>
-              <button type="button" onClick={send} disabled={busy} className="btn-primary">
+              <button type="button" onClick={send} disabled={busy || !message.trim() || blocked} className="btn-primary">
                 {busy ? "보내는 중" : "보내기"}
               </button>
             </div>

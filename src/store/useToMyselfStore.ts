@@ -16,7 +16,7 @@ interface ToMyselfActions {
   updateItem: (id: string, patch: Partial<Omit<Item, "id">>) => void;
   removeItem: (id: string) => void;
   updateWrapping: (
-    patch: Partial<Pick<Box, "ribbon" | "wrapColor" | "letter">>,
+    patch: Partial<Pick<Box, "ribbon" | "wrapColor" | "letter" | "story">>,
   ) => void;
   pack: (today: string) => void;
   /** 서버에 저장된 내 상자를 이 기기로 가져온다 */
@@ -33,6 +33,7 @@ const initialState: ToMyselfState = {
   ribbon: RIBBON_PRESETS[0],
   wrapColor: "evergreen",
   letter: "",
+  story: "",
   packedAt: null,
   demoUnlocked: false,
   soundOn: true,

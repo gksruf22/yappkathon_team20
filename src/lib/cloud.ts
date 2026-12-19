@@ -1,7 +1,7 @@
 import { supabase } from "@/lib/supabase";
 import type { Box, ReceivedGift, WrapColor } from "@/types";
 
-type Row = { items: Box["items"]; ribbon: string; wrap_color: string; letter: string; packed_at: string };
+type Row = { items: Box["items"]; ribbon: string; wrap_color: string; letter: string; story: string; packed_at: string };
 
 /** 내 상자를 서버에 저장한다(사용자당 하나). 실패하면 false: 로컬에는 이미 있으므로 화면은 계속 동작한다. */
 export async function saveMyBox(box: Box, userId: string): Promise<boolean> {
@@ -12,6 +12,7 @@ export async function saveMyBox(box: Box, userId: string): Promise<boolean> {
     ribbon: box.ribbon,
     wrap_color: box.wrapColor,
     letter: box.letter,
+    story: box.story,
     packed_at: box.packedAt,
     updated_at: new Date().toISOString(),
   });
@@ -22,7 +23,7 @@ export async function loadMyBox(): Promise<Box | null> {
   if (!supabase) return null;
   const { data } = await supabase
     .from("boxes")
-    .select("items, ribbon, wrap_color, letter, packed_at")
+    .select("items, ribbon, wrap_color, letter, story, packed_at")
     .maybeSingle<Row>();
   if (!data) return null;
   return {
@@ -30,6 +31,7 @@ export async function loadMyBox(): Promise<Box | null> {
     ribbon: data.ribbon,
     wrapColor: data.wrap_color as Box["wrapColor"],
     letter: data.letter,
+    story: data.story ?? "",
     packedAt: data.packed_at,
   };
 }
@@ -64,6 +66,7 @@ export const openGiftRemote = (id: string) => supabase?.rpc("open_gift", { gift_
 export interface TreeCard {
   userId: string;
   nickname: string;
+  story: string;
   received: number;
   wrapColor: WrapColor;
 }
@@ -73,9 +76,10 @@ export async function browseTrees(): Promise<TreeCard[] | null> {
   if (!supabase) return null;
   const { data, error } = await supabase.rpc("browse_trees");
   if (error) return null;
-  return (data as { user_id: string; nickname: string; received: number; wrap_color: string }[]).map((r) => ({
+  return (data as { user_id: string; nickname: string; story: string; received: number; wrap_color: string }[]).map((r) => ({
     userId: r.user_id,
     nickname: r.nickname,
+    story: r.story,
     received: r.received,
     wrapColor: r.wrap_color as WrapColor,
   }));

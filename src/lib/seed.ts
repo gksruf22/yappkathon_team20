@@ -21,6 +21,7 @@ export function createSeed(today: string): Box {
     ],
     ribbon: RIBBON_PRESETS[0],
     wrapColor: "evergreen",
+    story: "",
     letter:
       "다 끝내지 못했지만, 그래도 올해 꽤 잘 버텼어.\n오늘 하루는 아무것도 안 해도 돼.\n그냥 따뜻하게 있어.",
     packedAt: today,
