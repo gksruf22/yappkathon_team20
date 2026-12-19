@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { GoogleButton } from "@/components/GoogleButton";
 import { ROUTES } from "@/lib/constants";
 import { supabase } from "@/lib/supabase";
 import { useUser } from "@/lib/useUser";
+import { useDialog } from "@/lib/useDialog";
 import { useToMyselfStore } from "@/store/useToMyselfStore";
 
 export function StartButton() {
@@ -14,12 +15,7 @@ export function StartButton() {
   const user = useUser();
   const [askLogin, setAskLogin] = useState(false);
 
-  useEffect(() => {
-    if (!askLogin) return;
-    const close = (e: KeyboardEvent) => e.key === "Escape" && setAskLogin(false);
-    window.addEventListener("keydown", close);
-    return () => window.removeEventListener("keydown", close);
-  }, [askLogin]);
+  const dialogRef = useDialog<HTMLDivElement>(askLogin, () => setAskLogin(false));
   const packedAt = useToMyselfStore((state) => state.packedAt);
   const demoUnlocked = useToMyselfStore((state) => state.demoUnlocked);
   const reset = useToMyselfStore((state) => state.reset);
@@ -55,6 +51,7 @@ export function StartButton() {
         onClick={() => setAskLogin(false)}
       >
         <div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-labelledby="login-title"

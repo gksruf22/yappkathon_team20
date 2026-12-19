@@ -8,10 +8,14 @@ import "./globals.css";
 const body = localFont({ src: "./fonts/Galmuri11.woff2", variable: "--font-gm" });
 const display = localFont({ src: "./fonts/Galmuri11-Bold.woff2", variable: "--font-gm-bold" });
 
+const description =
+  "다들 선물을 주고받는 크리스마스, 올해 못 끝낸 목표를 상자에 담아 나에게 줘요. 이어갈 용기도, 내려놓을 용기도 선물이에요.";
+
 export const metadata: Metadata = {
   title: "TO. MYSELF",
-  description:
-    "이번 크리스마스 선물은 나한테 받기로 했다. 올해 끝내지 못한 일들을 정리해 상자에 포장하고, 크리스마스에 열어봐요.",
+  description,
+  openGraph: { title: "TO. MYSELF — 이번 크리스마스 선물은 나한테", description, type: "website", locale: "ko_KR" },
+  twitter: { card: "summary", title: "TO. MYSELF", description },
 };
 
 export const viewport: Viewport = {

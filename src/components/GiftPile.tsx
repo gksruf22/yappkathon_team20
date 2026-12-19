@@ -1,11 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { PixelSprite } from "@/components/PixelSprite";
 import { openGiftRemote } from "@/lib/cloud";
 import { ROUTES } from "@/lib/constants";
 import { BOX_PALETTES, box } from "@/lib/pixelart";
+import { useDialog } from "@/lib/useDialog";
 import { useToMyselfStore } from "@/store/useToMyselfStore";
 import type { ReceivedGift, WrapColor } from "@/types";
 
@@ -24,12 +25,7 @@ export function GiftPile({ myColor, canOpen }: { myColor: WrapColor; canOpen: bo
   const [hint, setHint] = useState("");
   const router = useRouter();
 
-  useEffect(() => {
-    if (!current) return;
-    const close = (e: KeyboardEvent) => e.key === "Escape" && setCurrent(null);
-    window.addEventListener("keydown", close);
-    return () => window.removeEventListener("keydown", close);
-  }, [current]);
+  const dialogRef = useDialog<HTMLDivElement>(!!current, () => setCurrent(null));
 
   const shown = gifts.slice(0, MAX_SHOWN);
   const hidden = gifts.length - shown.length;
@@ -73,7 +69,7 @@ export function GiftPile({ myColor, canOpen }: { myColor: WrapColor; canOpen: bo
                 <button
                   key={c.id}
                   type="button"
-                  aria-label={`받은 선물 ${c.openedAt ? "(열어 봤어요)" : ""}`}
+                  aria-label={`받은 선물 ${gifts.indexOf(c) + 1}번${c.openedAt ? ", 열어 봤어요" : ""}`}
                   onClick={() => open(c)}
                   className={`relative min-h-11 min-w-11 ${canOpen && !c.openedAt ? "bob" : ""} ${c.openedAt ? "opacity-60" : ""}`}
                 >
@@ -94,6 +90,7 @@ export function GiftPile({ myColor, canOpen }: { myColor: WrapColor; canOpen: bo
           onClick={() => setCurrent(null)}
         >
           <div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="gift-from"

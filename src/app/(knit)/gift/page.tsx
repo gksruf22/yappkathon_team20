@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useDialog } from "@/lib/useDialog";
 import { GoogleButton } from "@/components/GoogleButton";
 import { WRAP_STYLES } from "@/components/GiftBox";
 import { PixelSprite } from "@/components/PixelSprite";
@@ -36,12 +37,7 @@ export default function GiftPage() {
     if (user) browseTrees().then(setTrees);
   }, [user]);
 
-  useEffect(() => {
-    if (!target) return;
-    const close = (e: KeyboardEvent) => e.key === "Escape" && setTarget(null);
-    window.addEventListener("keydown", close);
-    return () => window.removeEventListener("keydown", close);
-  }, [target]);
+  const dialogRef = useDialog<HTMLDivElement>(!!target, () => setTarget(null));
 
   const blocked = BLOCKED_WORDS.test(message);
   const send = async () => {
@@ -127,6 +123,7 @@ export default function GiftPage() {
       {target && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 sm:items-center" onClick={() => setTarget(null)}>
           <div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="send-title"
