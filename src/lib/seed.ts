@@ -1,5 +1,5 @@
 import { RIBBON_PRESETS } from "@/lib/constants";
-import type { Box } from "@/types";
+import type { Box, ReceivedGift, WrapColor } from "@/types";
 
 export function createSeed(today: string): Box {
   return {
@@ -26,3 +26,17 @@ export function createSeed(today: string): Box {
     packedAt: today,
   };
 }
+
+/** 서버가 없을 때 보여 주는, 서비스가 보낸 선물 */
+export const createSeedGifts = (): ReceivedGift[] =>
+  [
+    ["knit", "이어갈 용기 한 줌을 넣었어요"],
+    ["gold", "놓아주는 것도 용기예요"],
+    ["cream", "천천히 이어가도 돼요"],
+  ].map(([wrapColor, line], i) => ({
+    id: `seed-gift-${i}`,
+    wrapColor: wrapColor as WrapColor,
+    line,
+    from: "이 서비스",
+    openedAt: null,
+  }));

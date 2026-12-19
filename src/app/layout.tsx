@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { CloudSync } from "@/components/CloudSync";
 import { SoundToggle } from "@/components/SoundToggle";
 import "./globals.css";
 
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         {children}
         <SoundToggle />
+        <CloudSync />
       </body>
     </html>
   );

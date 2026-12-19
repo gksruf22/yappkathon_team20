@@ -16,7 +16,7 @@ export function SkipToChristmas() {
       type="button"
       onClick={() => {
         skipToChristmas(getToday());
-        router.push(ROUTES.open);
+        router.push(ROUTES.home);
       }}
       className="link-on-knit self-center"
     >

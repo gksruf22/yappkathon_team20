@@ -1,12 +1,15 @@
 "use client";
 
-import { redirect } from "next/navigation";
+import { redirect, useRouter } from "next/navigation";
 import { useState } from "react";
 import { GiftBox, WRAP_STYLES } from "@/components/GiftBox";
 import { MailIcon } from "@/components/icons";
 import { StepHeader } from "@/components/StepHeader";
+import { saveMyBox } from "@/lib/cloud";
 import { RIBBON_PRESETS, ROUTES } from "@/lib/constants";
 import { getToday } from "@/lib/date";
+import { supabase } from "@/lib/supabase";
+import { useUser } from "@/lib/useUser";
 import { useToMyselfStore } from "@/store/useToMyselfStore";
 import type { WrapColor } from "@/types";
 import { LetterHint } from "./LetterHint";
@@ -14,8 +17,22 @@ import { LetterHint } from "./LetterHint";
 const WRAP_COLORS = Object.keys(WRAP_STYLES) as WrapColor[];
 
 export default function WrapPage() {
+  const router = useRouter();
+  const user = useUser();
   const { items, ribbon, wrapColor, letter, updateWrapping, pack } =
     useToMyselfStore();
+  // 포장 직전에 로그인한다. 로그인이 설정되지 않은 환경에서는 이 기기에만 저장한다.
+  const packAndSave = () => {
+    if (supabase && user === undefined) return;
+    if (supabase && user === null) {
+      router.push(`${ROUTES.login}?next=${ROUTES.wrap}`);
+      return;
+    }
+    const today = getToday();
+    pack(today);
+    if (user) void saveMyBox({ items, ribbon, wrapColor, letter, packedAt: today }, user.id);
+  };
+
   const [isCustomRibbon, setIsCustomRibbon] = useState(
     !RIBBON_PRESETS.includes(ribbon),
   );
@@ -157,7 +174,7 @@ export default function WrapPage() {
         <button
           type="button"
           disabled={!ribbon.trim()}
-          onClick={() => pack(getToday())}
+          onClick={packAndSave}
           className="btn-primary"
         >
           포장하고 트리 아래 두기

@@ -1,18 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import { useEffect, type CSSProperties } from "react";
 import {
   BoxIcon,
   DownloadIcon,
   MailIcon,
   SproutIcon,
 } from "@/components/icons";
+import { PixelSprite } from "@/components/PixelSprite";
+import { openGiftRemote } from "@/lib/cloud";
 import { ROUTES } from "@/lib/constants";
 import { formatMonthDay } from "@/lib/date";
-import type { Box } from "@/types";
+import { BOX_PALETTES, box as boxSprite } from "@/lib/pixelart";
+import { useToMyselfStore } from "@/store/useToMyselfStore";
+import type { Box, WrapColor } from "@/types";
 import { SnowOnce } from "./SnowOnce";
 import { YearReport } from "./YearReport";
+
+const GIFT_BOXES = Object.fromEntries(
+  (Object.keys(BOX_PALETTES) as WrapColor[]).map((c) => [c, boxSprite(BOX_PALETTES[c])]),
+) as Record<WrapColor, ReturnType<typeof boxSprite>>;
 
 /** 상자가 열린 뒤(1.2s)부터 0.15s 간격으로 등장 */
 const popAt = (order: number): CSSProperties => ({
@@ -29,6 +37,18 @@ export function Contents({
 }) {
   const continued = items.filter((item) => item.decision === "CONTINUE");
   const kept = items.filter((item) => item.decision === "KEEP");
+  const gifts = useToMyselfStore((s) => s.gifts);
+  const markOpened = useToMyselfStore((s) => s.markGiftOpened);
+
+  // 이 화면에서 보여 주면 모두 열어 본 것이다
+  useEffect(() => {
+    for (const g of useToMyselfStore.getState().gifts)
+      if (!g.openedAt) {
+        markOpened(g.id);
+        void openGiftRemote(g.id);
+      }
+  }, [markOpened]);
+
   const letGoCount = items.filter((i) => i.decision === "LET_GO").length;
 
   return (
@@ -134,7 +154,22 @@ export function Contents({
         </div>
       )}
 
-      <div className="pop mt-auto w-full pt-2" style={popAt(6)}>
+      {gifts.length > 0 && (
+        <section className="pop flex w-full flex-col gap-3" style={popAt(6)}>
+          <h2 className="chip self-start">누군가 놓고 간 선물 {gifts.length}개</h2>
+          {gifts.map((g) => (
+            <div key={g.id} className="tag flex items-center gap-3">
+              <PixelSprite sprite={GIFT_BOXES[g.wrapColor]} px={2} />
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <span className="text-sm text-cocoa-soft">{g.from}에게서 온 선물</span>
+                <span className="leading-[1.5]">{g.line}</span>
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
+
+      <div className="pop mt-auto w-full pt-2" style={popAt(7)}>
         <Link href={ROUTES.share} className="btn-primary">
           <DownloadIcon />
           선물 카드 저장하기

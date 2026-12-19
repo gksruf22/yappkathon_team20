@@ -15,6 +15,8 @@ export const ROUTES = {
   tree: "/tree",
   open: "/open",
   share: "/share",
+  login: "/login",
+  gift: "/gift",
 } as const;
 
 export const SUGGESTED_ITEMS = [
@@ -39,3 +41,12 @@ export const RIBBON_PRESETS = [
   "나를 위한 작은 도전",
   "올해도 꽤 잘 버텼다는 인정",
 ];
+
+/** 익명으로 보내는 선물의 한 줄 */
+export const GIFT_LINES = [
+  "이어갈 용기 한 줌을 보내요",
+  "놓아주는 것도 용기예요",
+  "천천히 이어가도 돼요",
+  "올해도 여기까지 왔어요",
+  "내년의 작은 첫걸음을 응원해요",
+] as const;
