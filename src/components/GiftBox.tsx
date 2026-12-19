@@ -2,11 +2,11 @@ import { INK, BOX_PALETTES, box, type Cell, type Sprite } from "@/lib/pixelart";
 import type { WrapColor } from "@/types";
 import { PixelSprite } from "./PixelSprite";
 
-export const WRAP_STYLES: Record<WrapColor, { label: string; swatch: string }> = {
-  evergreen: { label: "올리브 그린", swatch: BOX_PALETTES.evergreen.body },
-  knit: { label: "니트 레드", swatch: BOX_PALETTES.knit.body },
-  gold: { label: "베이지", swatch: BOX_PALETTES.gold.body },
-  cream: { label: "크림", swatch: BOX_PALETTES.cream.body },
+export const WRAP_STYLES: Record<WrapColor, { label: string; swatch: string; knot: string }> = {
+  evergreen: { label: "올리브 그린", swatch: BOX_PALETTES.evergreen.body, knot: BOX_PALETTES.evergreen.ribbon },
+  knit: { label: "니트 레드", swatch: BOX_PALETTES.knit.body, knot: BOX_PALETTES.knit.ribbon },
+  gold: { label: "베이지", swatch: BOX_PALETTES.gold.body, knot: BOX_PALETTES.gold.ribbon },
+  cream: { label: "크림", swatch: BOX_PALETTES.cream.body, knot: BOX_PALETTES.cream.ribbon },
 };
 
 const BOXES = Object.fromEntries(

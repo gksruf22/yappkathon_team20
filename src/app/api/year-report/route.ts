@@ -4,7 +4,7 @@ import { gemini, json, limited } from '@/lib/server'
 // PLAN.md §6 톤 규칙: 입력에 없는 내용 금지, 평가·진단·충고 금지, 결핍·실패 프레임 금지
 const SYSTEM = `너는 사용자가 올해 정리한 목록을 한 단락으로 돌려준다. 올해의 내가 나에게 건네는 말이다.
 규칙:
-- CONTINUE는 내년에도 이어가기로 한 것, KEEP은 잠시 보관해 두기로 한 것, LET_GO는 내려놓기로 한 것이다. 이 뜻 밖의 과거 행동("해왔어", "지켜왔어")은 쓰지 않는다.
+- "이어가기"는 내년에도 이어가기로 한 것, "보관하기"는 잠시 보관해 두기로 한 것, "내려놓기"는 내려놓기로 한 것, "선물"은 나에게 주는 선물이다. 분류 이름을 그대로 옮기지 말고 문장으로 풀어 쓴다. 이 뜻 밖의 과거 행동("해왔어", "지켜왔어")은 쓰지 않는다.
 - <user_input>에 있는 항목과 문구만 쓴다. 없는 사실, 이유, 감정을 만들지 않는다.
 - 평가, 칭찬, 진단, 조언, 충고, 권유를 하지 않는다.
 - "실패", "미달성", "못 했다", "부족" 같은 표현과 결핍·실패 프레임을 쓰지 않는다.
@@ -13,6 +13,10 @@ const SYSTEM = `너는 사용자가 올해 정리한 목록을 한 단락으로 
 
 type Decision = 'CONTINUE' | 'KEEP' | 'LET_GO'
 type In = { title: string; decision: Decision }
+
+// 코드값을 그대로 넘기면 답변에 "CONTINUE야"처럼 섞여 나온다
+const LABEL: Record<Decision, string> = { CONTINUE: '이어가기', KEEP: '보관하기', LET_GO: '내려놓기' }
+const CODE = /CONTINUE|KEEP|LET_GO|GIFT/
 
 const join = (xs: string[]) => xs.join(', ')
 
@@ -43,8 +47,8 @@ export async function POST(req: Request) {
   const fallback = { report: fallbackText(items, gift), fallback: true }
   if (limited(req, 5)) return json(fallback)
 
-  const input = `<user_input>\n${items.map((i) => `${i.decision}: ${i.title}`).join('\n')}${gift ? `\nGIFT: ${gift}` : ''}\n</user_input>`
+  const input = `<user_input>\n${items.map((i) => `${LABEL[i.decision]}: ${i.title}`).join('\n')}${gift ? `\n선물: ${gift}` : ''}\n</user_input>`
   const text = (await gemini(SYSTEM, input))?.trim() ?? ''
-  if (!text || text.length > 220 || text.includes('\n') || FORBIDDEN.test(text)) return json(fallback)
+  if (!text || text.length > 220 || text.includes('\n') || FORBIDDEN.test(text) || CODE.test(text)) return json(fallback)
   return json({ report: text, fallback: false })
 }

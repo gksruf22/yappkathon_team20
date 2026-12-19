@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { SoundToggle } from "@/components/SoundToggle";
 import "./globals.css";
 
 // 한글 픽셀 폰트 갈무리 11 (OFL)
@@ -22,11 +23,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="ko"
       className={`${display.variable} ${body.variable}`}
     >
-      <body>
+      <body className="relative">
         <a href="#main" className="skip-link">
           본문으로 건너뛰기
         </a>
         {children}
+        <SoundToggle />
       </body>
     </html>
   );
