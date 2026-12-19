@@ -9,6 +9,7 @@ import { RIBBON_PRESETS, ROUTES } from "@/lib/constants";
 import { getToday } from "@/lib/date";
 import { useToMyselfStore } from "@/store/useToMyselfStore";
 import type { WrapColor } from "@/types";
+import { LetterHint } from "./LetterHint";
 
 const WRAP_COLORS = Object.keys(WRAP_STYLES) as WrapColor[];
 
@@ -136,6 +137,16 @@ export default function WrapPage() {
           maxLength={300}
           placeholder="올해의 나에게 하고 싶은 말"
           className="resize-none rounded-[18px] border-2 border-cream bg-oatmeal p-3.5 leading-[1.7] placeholder:text-cocoa-soft/70"
+        />
+        <LetterHint
+          key={isCustomRibbon ? "custom" : ribbon}
+          ribbon={ribbon}
+          onSelect={(sentence) => {
+            if (letter.startsWith(sentence)) return;
+            updateWrapping({
+              letter: letter ? `${sentence}\n${letter}` : sentence,
+            });
+          }}
         />
         <span className="text-[13px] text-cocoa-soft">
           12월 25일에 상자와 함께 열려요
