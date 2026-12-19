@@ -3,7 +3,7 @@
 import type { Ref } from "react";
 import { GiftBox } from "@/components/GiftBox";
 import { PixelSprite, SPRITES } from "@/components/PixelSprite";
-import { HASHTAG, OPEN_DATE } from "@/lib/constants";
+import { OPEN_DATE } from "@/lib/constants";
 import { getFirstSentence } from "@/lib/letter";
 import { useToMyselfStore } from "@/store/useToMyselfStore";
 
@@ -63,9 +63,8 @@ export function ShareCard({ ref }: { ref: Ref<HTMLDivElement> }) {
         </p>
       )}
 
-      <div className="mt-auto flex w-full items-center justify-between rounded-full bg-evergreen px-4 py-2 text-snow">
+      <div className="mt-auto flex w-full items-center justify-center rounded-full bg-evergreen px-4 py-2 text-snow">
         <span className="font-title">TO. MYSELF</span>
-        <span className="text-sm">{HASHTAG}</span>
       </div>
     </div>
   );
