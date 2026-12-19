@@ -36,10 +36,10 @@ export function TreeHome() {
         )}
       </h1>
 
-      <ScaleToFit width={340} height={300} className="mt-5 overflow-hidden">
+      <ScaleToFit width={380} height={340} className="mt-5">
         <Tree />
       </ScaleToFit>
-      <div className="-mt-8 w-full">
+      <div className="mt-1 w-full">
         <GiftPile myColor={wrapColor} canOpen={canOpen} />
       </div>
 
@@ -68,8 +68,8 @@ function Tree() {
   return (
     <div aria-hidden="true">
       <PixelSprite sprite={SPRITES.tree} px={12} className="absolute left-1/2 top-0 -translate-x-1/2" />
-      <PixelSprite sprite={SPRITES.reindeer} px={4} className="absolute bottom-1 left-0" />
-      <PixelSprite sprite={SPRITES.gingerbread} px={4} className="absolute bottom-1 right-0" />
+      <PixelSprite sprite={SPRITES.reindeer} px={3} className="absolute bottom-0 left-1" />
+      <PixelSprite sprite={SPRITES.gingerbread} px={3} className="absolute bottom-0 right-1" />
     </div>
   );
 }
