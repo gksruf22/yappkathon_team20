@@ -7,6 +7,7 @@ import type { Box, Item } from "@/types";
 interface ToMyselfState extends Box {
   /** 데모: "12/25로 건너뛰기"를 눌렀는지 */
   demoUnlocked: boolean;
+  soundOn: boolean;
 }
 
 interface ToMyselfActions {
@@ -18,6 +19,7 @@ interface ToMyselfActions {
   ) => void;
   pack: (today: string) => void;
   skipToChristmas: (today: string) => void;
+  toggleSound: () => void;
   reset: () => void;
 }
 
@@ -28,6 +30,7 @@ const initialState: ToMyselfState = {
   letter: "",
   packedAt: null,
   demoUnlocked: false,
+  soundOn: true,
 };
 
 // crypto.randomUUID는 http로 여는 휴대폰 테스트(LAN IP)에서 쓸 수 없다
@@ -60,7 +63,8 @@ export const useToMyselfStore = create<ToMyselfState & ToMyselfActions>()(
           ...(state.packedAt ? {} : createSeed(today)),
           demoUnlocked: true,
         })),
-      reset: () => set(initialState),
+      toggleSound: () => set((state) => ({ soundOn: !state.soundOn })),
+      reset: () => set(({ soundOn }) => ({ ...initialState, soundOn })),
     }),
     {
       name: "to-myself",
