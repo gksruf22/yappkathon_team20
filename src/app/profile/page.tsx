@@ -60,7 +60,7 @@ export default function ProfilePage() {
   return (
     <KnitScreen>
       <main id="main" className="flex flex-1 flex-col items-center gap-5 px-[22px] pb-[30px] pt-11">
-        <Link href={ROUTES.home} className="chip">
+        <Link href={ROUTES.home} className="chip self-start">
           내 트리로
         </Link>
         <h1 className="tag text-center font-title text-[22px]">내 프로필</h1>
