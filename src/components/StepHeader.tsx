@@ -42,7 +42,7 @@ export function StepHeader({
         <span className="font-title text-[15px] text-butter">
           {step}. {label}
         </span>
-        <h1 className="font-title text-[28px] leading-[1.35]">{title}</h1>
+        <h1 className="font-title text-[22px] leading-[1.35]">{title}</h1>
         {children}
       </div>
     </header>

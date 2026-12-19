@@ -1,3 +1,5 @@
+import { PixelSprite, SPRITES } from "./PixelSprite";
+
 // 음수 delay로 이미 내리고 있던 것처럼 시작한다
 const FLAKES = [
   { left: "7%", size: 24, duration: 12, delay: -2 },
@@ -17,15 +19,13 @@ export function Snowfall() {
       className="pointer-events-none fixed inset-0 overflow-hidden"
     >
       {FLAKES.map(({ left, size, duration, delay }) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <PixelSprite
           key={left}
-          src="/img/snowflake.webp"
-          alt=""
+          sprite={SPRITES.snowflake}
+          px={size > 20 ? 3 : 2}
           className="flake top-0"
           style={{
             left,
-            width: size,
             animationDuration: `${duration}s`,
             animationDelay: `${delay}s`,
           }}

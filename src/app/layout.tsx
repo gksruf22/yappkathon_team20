@@ -1,13 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Gowun_Dodum, Jua } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const jua = Jua({ weight: "400", subsets: ["latin"], variable: "--font-jua" });
-const gowunDodum = Gowun_Dodum({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-gowun",
-});
+// 한글 픽셀 폰트 갈무리 11 (OFL)
+const body = localFont({ src: "./fonts/Galmuri11.woff2", variable: "--font-gm" });
+const display = localFont({ src: "./fonts/Galmuri11-Bold.woff2", variable: "--font-gm-bold" });
 
 export const metadata: Metadata = {
   title: "TO. MYSELF",
@@ -16,16 +13,21 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#C8352F",
+  themeColor: "#141738",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ko"
-      className={`${jua.variable} ${gowunDodum.variable} antialiased`}
+      className={`${display.variable} ${body.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <a href="#main" className="skip-link">
+          본문으로 건너뛰기
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

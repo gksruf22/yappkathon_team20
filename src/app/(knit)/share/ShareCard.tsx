@@ -2,6 +2,7 @@
 
 import type { Ref } from "react";
 import { GiftBox } from "@/components/GiftBox";
+import { PixelSprite, SPRITES } from "@/components/PixelSprite";
 import { HASHTAG, OPEN_DATE } from "@/lib/constants";
 import { getFirstSentence } from "@/lib/letter";
 import { useToMyselfStore } from "@/store/useToMyselfStore";
@@ -26,20 +27,19 @@ export function ShareCard({ ref }: { ref: Ref<HTMLDivElement> }) {
     >
       <div aria-hidden="true">
         {FLAKES.map(({ left, top, size }) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <PixelSprite
             key={left}
-            src="/img/snowflake.webp"
-            alt=""
+            sprite={SPRITES.snowflake}
+            px={size > 28 ? 4 : 3}
             className="absolute"
-            style={{ left, top, width: size }}
+            style={{ left, top }}
           />
         ))}
       </div>
 
       {/* nowrap: PNG로 그릴 때 글자 폭이 미세하게 달라져 줄이 바뀌는 것을 막는다 */}
       <span className="chip whitespace-nowrap">
-        {OPEN_DATE.replaceAll("-", ".")} · 나에게서 도착
+        {OPEN_DATE.replaceAll("-", ".")} 나에게서 도착
       </span>
 
       <div className="mt-5">
@@ -48,10 +48,9 @@ export function ShareCard({ ref }: { ref: Ref<HTMLDivElement> }) {
 
       <div
         className="tag mt-6 flex w-full flex-col items-center gap-2 text-center"
-        style={{ transform: "rotate(-1deg)" }}
       >
         <p className="text-sm text-cocoa-soft">올해 나에게 준 선물</p>
-        <p className="text-balance font-title text-[28px] leading-[1.3]">
+        <p className="text-balance font-title text-[22px] leading-[1.3]">
           {ribbon}
         </p>
         {firstSentence && (

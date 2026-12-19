@@ -70,7 +70,7 @@ function FirstStep({ item }: { item: Item }) {
       {/* TODO: /api/first-step 연결 후 "· AI 제안, 고쳐 써도 돼요"로 변경 */}
       <label
         htmlFor={inputId}
-        className="flex items-center gap-1.5 text-[13px] text-butter"
+        className="flex items-center gap-1.5 text-sm text-butter"
       >
         <SproutIcon />
         내년의 작은 첫걸음 · 고쳐 써도 돼요
@@ -83,8 +83,8 @@ function FirstStep({ item }: { item: Item }) {
             type="button"
             aria-pressed={selected}
             onClick={() => setFirstStep(step)}
-            className={`min-h-11 rounded-[14px] border-2 bg-paper px-3.5 text-left text-[15px] ${
-              selected ? "border-evergreen" : "border-cream"
+            className={`min-h-11 rounded-[14px] border-2 border-ink px-3.5 text-left text-[15px] ${
+              selected ? "bg-butter" : "bg-paper"
             }`}
           >
             {step}
@@ -98,7 +98,7 @@ function FirstStep({ item }: { item: Item }) {
         onChange={(event) => setFirstStep(event.target.value)}
         maxLength={30}
         placeholder="직접 적어도 돼요"
-        className="h-12 rounded-[14px] border-2 border-dashed border-cream-stitch bg-paper px-3.5 placeholder:text-cocoa-soft"
+        className="h-12 rounded-[14px] border-2 border-ink bg-paper px-3.5 placeholder:text-cocoa-soft"
       />
     </div>
   );

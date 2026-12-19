@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { PixelSprite, SPRITES } from "@/components/PixelSprite";
 
 const FLAKE_COUNT = 28;
 
@@ -33,15 +34,13 @@ export function SnowOnce() {
             className="pointer-events-none fixed inset-0 overflow-hidden"
           >
             {Array.from({ length: FLAKE_COUNT }, (_, i) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <PixelSprite
                 key={i}
-                src="/img/snowflake.webp"
-                alt=""
+                sprite={SPRITES.snowflake}
+                px={i % 3 === 0 ? 3 : 2}
                 className="snow-once"
                 style={{
                   left: `${(i * 37) % 100}%`,
-                  width: 14 + (i % 4) * 5,
                   animationDuration: `${2.6 + (i % 5) * 0.5}s`,
                   animationDelay: `${(i % 7) * 0.18}s`,
                 }}

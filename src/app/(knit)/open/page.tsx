@@ -4,6 +4,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { CSSProperties } from "react";
 import { GiftBox } from "@/components/GiftBox";
+import { PixelSprite, SPRITES } from "@/components/PixelSprite";
 import {
   BoxIcon,
   DownloadIcon,
@@ -31,20 +32,14 @@ export default function OpenPage() {
   const letGoCount = items.filter((i) => i.decision === "LET_GO").length;
 
   return (
-    <main className="flex flex-1 flex-col items-center gap-6 px-[22px] pb-9 pt-11">
+    <main id="main" className="flex flex-1 flex-col items-center gap-6 px-[22px] pb-9 pt-11">
       <div className="relative">
-        <h1 className="tag text-center font-title text-[24px] leading-[1.35]">
+        <h1 className="tag text-center font-title text-[22px] leading-[1.35]">
           메리 크리스마스!
           <br />
           나에게서 선물이 왔어요
         </h1>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/img/santa.webp"
-          alt=""
-          aria-hidden="true"
-          className="sticker-img absolute -right-12 -top-5 w-[58px] rotate-12"
-        />
+        <PixelSprite sprite={SPRITES.santa} px={3} className="absolute -right-12 -top-6" />
       </div>
 
       {/* 뚜껑이 위로 열릴 자리 */}
@@ -53,7 +48,7 @@ export default function OpenPage() {
       </div>
 
       <div className="pop" style={popAt(0)}>
-        <p className="sticker -rotate-2 rounded-full bg-butter px-5 py-2.5 text-center font-title text-lg text-berry">
+        <p className="sticker bg-butter px-5 py-2.5 text-center font-title text-lg text-berry">
           {ribbon}
         </p>
       </div>
@@ -62,9 +57,8 @@ export default function OpenPage() {
         <div className="pop w-full" style={popAt(1)}>
           <section
             className="tag flex flex-col gap-3"
-            style={{ transform: "rotate(-1deg)" }}
           >
-            <h2 className="flex items-center gap-2 font-title text-[19px]">
+            <h2 className="flex items-center gap-2 font-title text-[22px]">
               <span className="text-berry">
                 <MailIcon />
               </span>
@@ -91,7 +85,7 @@ export default function OpenPage() {
               </span>
               {item.firstStep?.trim() ? (
                 <div className="flex flex-col gap-0.5">
-                  <span className="text-[13px] text-cream">{item.title}</span>
+                  <span className="text-sm text-cream">{item.title}</span>
                   <span>{item.firstStep}</span>
                 </div>
               ) : (
@@ -121,8 +115,8 @@ export default function OpenPage() {
 
       {letGoCount > 0 && (
         <div className="pop w-full" style={popAt(4)}>
-          <div className="flex flex-col items-center gap-1.5 rounded-[28px] border-2 border-cream-stitch bg-snow px-5 py-6 text-center shadow-[var(--drop)]">
-            <p className="font-title text-[21px]">
+          <div className="flex flex-col items-center gap-1.5 rounded-[28px] border-[3px] border-ink bg-snow px-5 py-6 text-center shadow-[var(--drop)]">
+            <p className="font-title text-[22px]">
               그리고 {letGoCount}개는 두고 왔어
             </p>
             <p className="text-sm text-cocoa-soft">

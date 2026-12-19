@@ -11,7 +11,7 @@ export const viewport: Viewport = {
 export default function InputLayout({ children }: { children: ReactNode }) {
   return (
     <div className="bg-knit-page min-h-dvh">
-      <main className="knit-flat mx-auto flex min-h-dvh w-full max-w-[430px] flex-col gap-6 px-5 pb-9 pt-6">
+      <main id="main" className="knit-flat mx-auto flex min-h-dvh w-full max-w-[430px] flex-col gap-6 px-5 pb-9 pt-6">
         <ClientOnly>
           <UnpackedOnly>{children}</UnpackedOnly>
         </ClientOnly>

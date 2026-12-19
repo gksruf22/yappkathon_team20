@@ -50,7 +50,7 @@ export default function EmptyPage() {
                 aria-pressed={Boolean(added)}
                 onClick={() => (added ? removeItem(added.id) : addItem(title))}
                 className={`min-h-11 rounded-full border-2 px-4 text-[15px] ${
-                  added ? "border-gold bg-butter" : "border-cream bg-paper"
+                  added ? "border-ink bg-butter" : "border-ink bg-paper"
                 }`}
               >
                 {title}
@@ -72,7 +72,7 @@ export default function EmptyPage() {
             onChange={(event) => setDraft(event.target.value)}
             maxLength={30}
             placeholder="예: 블로그 꾸준히 쓰기"
-            className="h-[52px] min-w-0 flex-1 rounded-[18px] border-2 border-cream bg-paper px-4 placeholder:text-cocoa-soft"
+            className="h-[52px] min-w-0 flex-1 rounded-[18px] border-2 border-ink bg-paper px-4 placeholder:text-cocoa-soft"
           />
           <button
             type="submit"

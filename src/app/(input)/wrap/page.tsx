@@ -24,7 +24,7 @@ export default function WrapPage() {
   const packedCount = items.filter((i) => i.decision !== "LET_GO").length;
   const ribbonClass = (selected: boolean) =>
     `min-h-11 rounded-full border-2 px-3.5 text-sm ${
-      selected ? "border-gold bg-butter" : "border-cream bg-paper"
+      selected ? "border-ink bg-butter" : "border-ink bg-paper"
     }`;
 
   return (
@@ -113,7 +113,7 @@ export default function WrapPage() {
             onChange={(event) => updateWrapping({ ribbon: event.target.value })}
             maxLength={30}
             placeholder="나에게 주고 싶은 것"
-            className="h-[52px] rounded-[18px] border-2 border-cream bg-paper px-4 placeholder:text-cocoa-soft"
+            className="h-[52px] rounded-[18px] border-2 border-ink bg-paper px-4 placeholder:text-cocoa-soft"
           />
         )}
       </section>
@@ -126,7 +126,7 @@ export default function WrapPage() {
           <span className="text-butter">
             <MailIcon />
           </span>
-          편지 · 올해의 나에게
+          올해의 나에게 쓰는 편지
         </label>
         <textarea
           id="letter"
@@ -135,9 +135,9 @@ export default function WrapPage() {
           onChange={(event) => updateWrapping({ letter: event.target.value })}
           maxLength={300}
           placeholder="올해의 나에게 하고 싶은 말"
-          className="resize-none rounded-[18px] border-2 border-cream bg-oatmeal p-3.5 leading-[1.7] placeholder:text-cocoa-soft"
+          className="resize-none rounded-[18px] border-2 border-ink bg-oatmeal p-3.5 leading-[1.7] placeholder:text-cocoa-soft"
         />
-        <span className="text-[13px] text-cream">
+        <span className="text-sm text-cream">
           12월 25일에 상자와 함께 열려요
         </span>
       </section>
