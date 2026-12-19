@@ -87,9 +87,6 @@ export default function SharePage() {
     <main id="main" className="flex flex-1 flex-col items-center gap-6 px-[22px] pb-9 pt-20">
       <div className="tag flex flex-col items-center gap-1 text-center">
         <h1 className="font-title text-2xl">선물 카드가 완성됐어요</h1>
-        <p className="text-sm text-cocoa-soft">
-          끝내지 못한 일 목록은 카드에 들어가지 않아요
-        </p>
       </div>
 
       {/* 360px 화면에서는 카드를 비율대로 줄여 보여준다. 저장되는 이미지는 언제나 360×640 */}
